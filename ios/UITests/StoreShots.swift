@@ -97,6 +97,7 @@ final class StoreShots: XCTestCase {
 
     func testStoreShots() throws {
         continueAfterFailure = false
+        if UIDevice.current.userInterfaceIdiom == .pad { XCUIDevice.shared.orientation = .portrait } // the 13" set is portrait
         if inner { unfold() }
         signIn()
         let locale = env["STORE_LOCALE"] ?? language.replacingOccurrences(of: "-", with: "_")
@@ -118,7 +119,7 @@ final class StoreShots: XCTestCase {
         wait(app.buttons[t("Pause")])
         sleep(6) // a few seconds in, so the timeline shows progress
         shot("4-player")
-        app.swipeDown(velocity: .fast)
+        app.closeSheet()
 
         // on the Duo's inner display the player is a sheet, and the first tap after it can go nowhere
         for _ in 0..<3 {

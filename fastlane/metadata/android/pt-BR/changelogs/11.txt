@@ -1,0 +1,1 @@
+O ABS+ agora aproveita ao máximo tablets e dobráveis, com uma barra lateral para navegação, a capa ao lado dos detalhes de cada título e um player que coloca a capa ao lado dos controles em telas largas. Ao girar, dobrar ou desdobrar o aparelho, você continua na mesma página, com a busca e a reprodução exatamente como estavam.

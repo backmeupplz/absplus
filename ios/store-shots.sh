@@ -3,7 +3,8 @@
 # fresh install, into $OUT/<language>/<n>.png. scripts/shots/compose.py then puts them under each locale's captions.
 # Needs ABS_URL, ABS_USER, ABS_PASS: the public Audiobookshelf demo (https://audiobooks.dev, demo/demo) has the books
 # the shots show. Optional:
-#   DEVICE  simulator udid (default: the booted iPhone 18 Pro Max, for the 6.9" set); an iPhone Duo gives its cover display
+#   DEVICE  simulator udid (default: the booted iPhone 18 Pro Max, for the 6.9" set); an iPhone Duo gives its cover display,
+#           an iPad Pro 13-inch the 13" iPad set (portrait)
 #   UNFOLD  path to duo-hinge (github.com/tosbaha/duo-fold-control, tools/duo-hinge.m): takes the Duo's inner display
 #           (landscape) instead. The test runner won't launch on an unfolded Duo, so each
 #           language starts folded and the test asks for the unfold (StoreShots.unfold)

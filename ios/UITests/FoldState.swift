@@ -5,8 +5,18 @@ import XCTest
 final class FoldState: XCTestCase {
     let app = XCUIApplication()
     var toggle: XCUIElement { app.buttons["fold.toggle"] }
+    /// An iPad doesn't fold, and the fixture's size class switch doesn't reach into its tab view: there, turning it
+    /// between portrait ("compact") and landscape ("regular") stands in, and every title page is wide.
+    let pad = UIDevice.current.userInterfaceIdiom == .pad
 
     func fold(to size: String, line: UInt = #line) {
+        if pad {
+            XCUIDevice.shared.orientation = size == "regular" ? .landscapeLeft : .portrait
+            sleep(2) // let the rotation finish
+            let w = app.windows.firstMatch.frame
+            XCTAssertEqual(w.width > w.height, size == "regular", "the iPad did not turn", line: line)
+            return
+        }
         // By coordinate: XCTest calls it not hittable while a sheet's keyboard is up, though it is.
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(toggle.waitForLabel(timeout: 10) { _ in self.toggle.value as? String == size }, "size class did not become \(size)", line: line)
@@ -41,12 +51,13 @@ final class FoldState: XCTestCase {
         app.launch()
         XCTAssertTrue(toggle.waitForExistence(timeout: 30))
         let start = toggle.value as? String ?? ""
-        if start == "regular" { fold(to: "compact") } // an iPad or an unfolded Duo starts regular
+        if start == "regular" || pad { fold(to: "compact") } // an iPad or an unfolded Duo starts regular
         print("Occluded regions: [\(toggle.label)]")
 
         // Library: a search in progress and a title pushed on top of it.
         app.tab("Library").tap()
         let search = app.searchFields.firstMatch
+        if pad { app.buttons["Search"].firstMatch.tap() } // a toolbar button there until it's opened
         XCTAssertTrue(search.waitForExistence(timeout: 20))
         search.tap()
         search.typeText("Pride\n") // submit, so the keyboard leaves the mini player visible later
@@ -60,7 +71,14 @@ final class FoldState: XCTestCase {
         // Title and author have different widths, so sharing a center means both are centered (under the cover). The
         // window's center would not do: on an iPhone Duo the status pill's column on the right is outside the page.
         let author = app.staticTexts["item.author"]
-        XCTAssertEqual(title.frame.midX, author.frame.midX, accuracy: 2, "compact: the title is centered under the cover")
+        // Beside the cover, title and author share their leading edge (trailing in a right-to-left language) but not
+        // their center, as they do stacked under it.
+        let beside = {
+            let edge = min(abs(title.frame.minX - author.frame.minX), abs(title.frame.maxX - author.frame.maxX))
+            XCTAssertLessThan(edge, 2, "iPad: the title sits beside the cover, aligned with the author")
+            XCTAssertGreaterThan(abs(title.frame.midX - author.frame.midX), 5, "iPad: the title is centered under the cover")
+        }
+        if pad { beside() } else { XCTAssertEqual(title.frame.midX, author.frame.midX, accuracy: 2, "compact: the title is centered under the cover") }
         let below = title.frame.minY
         play.tap()
         let mini = app.otherElements["mini"]
@@ -81,17 +99,24 @@ final class FoldState: XCTestCase {
         // Regular width alone is not room: a window narrower than the cover and its details side by side (a Duo's cover
         // display, or an iPhone, made regular here) keeps them stacked. Between the two widths depends on the margins.
         let width = app.windows.firstMatch.frame.width
-        if big || width < 560 { XCTAssertEqual(title.frame.midX, author.frame.midX, accuracy: 2, "the title stays centered under the cover") }
+        if pad { beside() } else if big || width < 560 { XCTAssertEqual(title.frame.midX, author.frame.midX, accuracy: 2, "the title stays centered under the cover") }
         else if width >= 700 { XCTAssertLessThan(title.frame.minY, below - 100, "regular: the title sits beside the cover, not under it") }
 
         // Fold again and go back: the search is still there.
         fold(to: "compact")
         XCTAssertTrue(title.exists)
-        XCTAssertEqual(title.frame.midX, author.frame.midX, accuracy: 2, "compact: the title is centered under the cover again")
+        if pad { beside() } else { XCTAssertEqual(title.frame.midX, author.frame.midX, accuracy: 2, "compact: the title is centered under the cover again") }
         app.back.tap()
         XCTAssertTrue(tile.waitForExistence(timeout: 10))
         XCTAssertEqual(search.value as? String, "Pride", "the search text was lost")
         XCTAssertFalse(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Moby-Dick'")).firstMatch.exists)
+
+        // An iPad's floating tabs make way for a search that holds text: clearing it and closing the keyboard bring them back.
+        if pad {
+            search.buttons["Clear text"].tap()
+            app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
+            XCTAssertTrue(app.tab("Home").waitForExistence(timeout: 10), "the tabs did not come back")
+        }
 
         // The full player stays open, playing, through both changes.
         mini.tap()
@@ -102,6 +127,12 @@ final class FoldState: XCTestCase {
         fold(to: "regular")
         XCTAssertTrue(back.exists, "the full player closed")
         shot("3-regular-player")
+        if pad { // an iPad keyboard's Space pauses and plays
+            app.typeKey(" ", modifierFlags: [])
+            XCTAssertTrue(app.buttons["Play"].firstMatch.waitForExistence(timeout: 5), "Space did not pause")
+            app.typeKey(" ", modifierFlags: [])
+            XCTAssertTrue(app.buttons["Pause"].firstMatch.waitForExistence(timeout: 5), "Space did not play")
+        }
         let playerControls = { [back, elapsed] + self.app.sliders.allElementsBoundByIndex
             + self.app.buttons.matching(NSPredicate(format: "label IN {'Forward 30 seconds', 'Pause'}")).allElementsBoundByIndex }
         clearOfPill(playerControls())
@@ -111,7 +142,8 @@ final class FoldState: XCTestCase {
         sleep(2)
         XCTAssertNotEqual(elapsed.label, before, "playback did not keep going")
         XCTAssertTrue(app.buttons["Pause"].firstMatch.exists, "playback stopped")
-        app.swipeDown(velocity: .fast)
+        app.closeSheet()
+        shot("4-player-closed")
 
         // A sheet with text being typed survives too.
         app.tab("Home").tap()
@@ -124,10 +156,11 @@ final class FoldState: XCTestCase {
         let user = app.textFields["Username"]
         XCTAssertTrue(user.waitForExistence(timeout: 10))
         user.tap()
-        user.typeText("draft")
+        user.typeText("draft text") // with the mini player up, Space types a space here instead of pausing
+        XCTAssertTrue(app.buttons["Pause"].firstMatch.exists, "typing a space paused playback")
         fold(to: "regular")
-        XCTAssertEqual(user.value as? String, "draft", "the sheet's text was lost")
+        XCTAssertEqual(user.value as? String, "draft text", "the sheet's text was lost")
         fold(to: "compact")
-        XCTAssertEqual(user.value as? String, "draft", "the sheet's text was lost")
+        XCTAssertEqual(user.value as? String, "draft text", "the sheet's text was lost")
     }
 }

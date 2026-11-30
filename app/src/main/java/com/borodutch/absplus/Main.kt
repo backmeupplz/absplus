@@ -48,6 +48,8 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.navigation.NavigationBarView
+import com.google.android.material.navigationrail.NavigationRailView
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.progressindicator.LinearProgressIndicator
@@ -64,7 +66,11 @@ import com.google.android.material.R as M
 
 class Main : AppCompatActivity() {
     private lateinit var content: FrameLayout
-    private lateinit var nav: BottomNavigationView
+    private lateinit var root: LinearLayout
+    private lateinit var bar: BottomNavigationView // phones
+    private lateinit var rail: NavigationRailView // windows at least 600dp wide
+    private var signedIn = false // the tabs show (not on the sign-in page)
+    private var tabId = 0
     private lateinit var banner: View
     private var wasOffline = false
     private var ticks = 0
@@ -125,21 +131,23 @@ class Main : AppCompatActivity() {
         }
         mini = miniPlayer()
         dlBar = downloadBar()
-        nav = BottomNavigationView(this).apply {
-            menu.add(0, 0, 0, getString(R.string.tab_home)).setIcon(R.drawable.i_home)
-            menu.add(0, 1, 1, getString(R.string.tab_library)).setIcon(R.drawable.i_auto_stories)
-            menu.add(0, 2, 2, getString(R.string.tab_series)).setIcon(R.drawable.i_collections_bookmark)
-            menu.add(0, 3, 3, getString(R.string.tab_favorites)).setIcon(R.drawable.i_favorite)
-            setOnItemSelectedListener { tab(it.itemId); true }
-            setOnItemReselectedListener { tab(it.itemId) }
-            labelVisibilityMode = com.google.android.material.navigation.NavigationBarView.LABEL_VISIBILITY_LABELED
-        }
+        bar = tabs(BottomNavigationView(this))
+        rail = tabs(NavigationRailView(this)).apply { menuGravity = Gravity.CENTER }
         banner = row(
             text(getString(R.string.banner_offline), M.attr.textAppearanceLabelLarge).apply { setTextColor(color(M.attr.colorOnErrorContainer)) }.lp(0, -2, 1f),
             button(getString(R.string.action_retry), style = androidx.appcompat.R.attr.borderlessButtonStyle) { retryConnection() }
                 .apply { setTextColor(color(M.attr.colorOnErrorContainer)) },
         ).pad(16, 0).apply { setBackgroundColor(color(M.attr.colorErrorContainer)); visibility = View.GONE }
-        setContentView(col(content.lp(-1, 0, 1f), banner, dlBar, mini, nav))
+        root = col(row(rail.lp(-2, -1), col(content.lp(-1, 0, 1f), banner, dlBar, mini).lp(0, -1, 1f)).lp(-1, 0, 1f), bar)
+        // The bar pads itself clear of the navigation bar; without it (rail, sign-in) the page does. Sides: landscape cutouts.
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, i ->
+            val s = i.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val bottom = if (bar.isVisible) 0 else s.bottom
+            v.setPadding(s.left, 0, s.right, bottom)
+            i.inset(s.left, 0, s.right, bottom) // so the rail and the bar don't pad the same sides again
+        }
+        setContentView(root)
+        layoutNav()
         onBackPressedDispatcher.addCallback(this, back)
         if (Abs.me == null || Abs.loginPending) login() else {
             tab(0)
@@ -181,14 +189,17 @@ class Main : AppCompatActivity() {
 
     override fun onConfigurationChanged(c: android.content.res.Configuration) {
         super.onConfigurationChanged(c)
-        if (Abs.me != null && !Abs.loginPending) {
-            fun resize(v: View) {
-                if (v is RecyclerView) (v.layoutManager as? GridLayoutManager)?.spanCount = max(4, resources.displayMetrics.widthPixels / dp(96))
-                else if (v is ViewGroup) for (i in 0 until v.childCount) resize(v.getChildAt(i))
-            }
-            stack.forEach { it.view?.let(::resize) }
-            if (retainPage) resize(content) else cur()
-        } // re-layout retained grids without throwing away their search or viewport
+        layoutNav()
+        // Pages lay out from their own width (page, list, Flip, Columns); only grids and tiles sized from the window
+        // need telling. Nothing is rebuilt, so a fold, rotation or window resize keeps every page's state.
+        fun resize(v: View) {
+            if (v is RecyclerView) {
+                (v.layoutManager as? GridLayoutManager)?.spanCount = span()
+                v.adapter?.notifyDataSetChanged()
+            } else if (v is ViewGroup) for (i in 0 until v.childCount) resize(v.getChildAt(i))
+        }
+        stack.forEach { it.view?.let(::resize) }
+        resize(content)
     }
 
     private val tick = object : Runnable {
@@ -229,7 +240,35 @@ class Main : AppCompatActivity() {
 
     // --- navigation
 
+    private fun <T : NavigationBarView> tabs(v: T) = v.apply {
+        menu.add(0, 0, 0, getString(R.string.tab_home)).setIcon(R.drawable.i_home)
+        menu.add(0, 1, 1, getString(R.string.tab_library)).setIcon(R.drawable.i_auto_stories)
+        menu.add(0, 2, 2, getString(R.string.tab_series)).setIcon(R.drawable.i_collections_bookmark)
+        menu.add(0, 3, 3, getString(R.string.tab_favorites)).setIcon(R.drawable.i_favorite)
+        // tab() selects the same item in the other view, which calls this again with the tab already shown
+        setOnItemSelectedListener { if (it.itemId != tabId) tab(it.itemId); true }
+        setOnItemReselectedListener { tab(it.itemId) }
+        labelVisibilityMode = NavigationBarView.LABEL_VISIBILITY_LABELED
+    }
+
+    /** The rail on wide windows, the bar on narrow ones, neither while signed out. */
+    private fun layoutNav() {
+        rail.isVisible = signedIn && wide()
+        bar.isVisible = signedIn && !wide()
+        ViewCompat.requestApplyInsets(root)
+    }
+
+    /** Grid columns: at least 104dp each like iOS's compact grid, 140dp on tablet-sized windows (not a phone on its side,
+     * which would show only a row and a half). */
+    private fun span() = resources.configuration.let { c ->
+        val big = wide() && c.screenHeightDp >= 480
+        // phones: the old width / 96dp exactly
+        if (!wide()) max(4, c.screenWidthDp / 96) else max(4, (c.screenWidthDp - 100) / if (big) 144 else 96)
+    }
+
     private fun tab(i: Int) {
+        tabId = i
+        for (v in listOf(bar, rail)) if (v.selectedItemId != i) v.selectedItemId = i
         stack.clear()
         back.isEnabled = false
         cur = when (i) { 0 -> ::home; 1 -> ::library; 2 -> ::series; else -> ::favorites }
@@ -286,7 +325,7 @@ class Main : AppCompatActivity() {
         onReturn = null
         onDl = null
         onDlTick = null
-        nav.isVisible = true
+        if (!signedIn) { signedIn = true; layoutNav() }
     }
 
     private fun show(v: View) {
@@ -363,7 +402,8 @@ class Main : AppCompatActivity() {
         onReturn = null
         stack.clear()
         back.isEnabled = false
-        nav.isVisible = false
+        signedIn = false
+        layoutNav()
         val url = field(getString(R.string.hint_server_url), Abs.server, InputType.TYPE_TEXT_VARIATION_URI)
         val user = field(getString(R.string.hint_username))
         val pass = field(getString(R.string.hint_password), "", InputType.TYPE_TEXT_VARIATION_PASSWORD)
@@ -379,7 +419,7 @@ class Main : AppCompatActivity() {
                 val result = runCatching { Abs.login(base, username, password, true, attempt) }
                 runOnUiThread {
                     if (!isDestroyed && gen == screen && loginAttempt === attempt && !attempt.cancelled) {
-                        result.fold({ if (nav.selectedItemId == 0) tab(0) else nav.selectedItemId = 0 }, { go.isEnabled = true; go.text = getString(R.string.action_sign_in); err(it) })
+                        result.fold({ tab(0) }, { go.isEnabled = true; go.text = getString(R.string.action_sign_in); err(it) })
                     }
                 }
             }
@@ -390,7 +430,7 @@ class Main : AppCompatActivity() {
             text(getString(R.string.tagline), muted = true).apply { gravity = Gravity.CENTER }.pad(0, 4).lp(m = 8),
             url.lp(m = 4), user.lp(m = 4), pass.lp(m = 4), go.lp(m = 8), pad = 24,
         ).apply { gravity = Gravity.CENTER_HORIZONTAL }
-        show(NestedScrollView(this).apply { addView(c) })
+        show(page(c, 480))
     }
 
     private fun logout() = confirm(getString(R.string.confirm_logout)) {
@@ -410,7 +450,9 @@ class Main : AppCompatActivity() {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             clipToPadding = false
             pad(10, 0)
-            adapter = Rv({ items.size }, { tile(resources.displayMetrics.widthPixels / 4 - dp(5)) }, { v, i ->
+            adapter = Rv({ items.size }, { tile(-2) }, { v, i ->
+                // a quarter of a phone's width, iOS's 150 points on wide windows
+                v.layoutParams.width = if (wide()) dp(150) else dp(resources.configuration.screenWidthDp) / 4 - dp(5)
                 bindTile(v, items[i])
                 v.setOnClickListener { playCard(items[i]) }
                 v.setOnLongClickListener { push { item(items[i].id) }; true }
@@ -418,7 +460,7 @@ class Main : AppCompatActivity() {
         }
         val contTitle = section(getString(R.string.section_continue_listening))
         val empty = text(getString(R.string.empty_continue_listening), muted = true).pad(16, 4).apply { isVisible = false }
-        val hist = col()
+        val hist = Columns(this, dp(560)) // two columns of recently played when there's room, like iOS
         var loaded = false
         val page = NestedScrollView(this).apply { addView(col(header(getString(R.string.tab_home)), contTitle, cont, empty, section(getString(R.string.section_recently_played)), hist).pad(0, 0)) }
         fun refresh() {
@@ -586,7 +628,7 @@ class Main : AppCompatActivity() {
         val box = col()
         var seriesVersion = 0
         val empty = text(getString(R.string.empty_series), muted = true).pad(16, 4).apply { isVisible = false }
-        show(NestedScrollView(this).apply { addView(col(header(getString(R.string.tab_series)), box, empty)) })
+        show(page(col(header(getString(R.string.tab_series)), box, empty), 720))
         load("/api/libraries", label = getString(R.string.label_libraries)) { j ->
             val version = ++seriesVersion
             val libs = j.getJSONArray("libraries").let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.filter { it.str("mediaType") == "book" }
@@ -726,7 +768,7 @@ class Main : AppCompatActivity() {
             }.lp(-1, -2))
         }
         body.addView(text(getString(R.string.version, version.versionName, version.longVersionCode), muted = true).pad(16, 12))
-        show(NestedScrollView(this).apply { addView(body) })
+        show(page(body))
     }
 
     // --- downloads on this device (deleting never touches the server)
@@ -767,7 +809,7 @@ class Main : AppCompatActivity() {
                 }) { push { item(c.id) } })
             }
         }
-        show(NestedScrollView(this).apply { addView(body) })
+        show(page(body, 720))
     }
 
     /** a title in the download queue, with live progress and a cancel button; returns the view and its updater */
@@ -823,7 +865,7 @@ class Main : AppCompatActivity() {
 
     // Each page owns its filtered snapshot and refreshes it with its viewport anchor.
     private fun grid(ratio: Float, cards: () -> List<Card>) = RecyclerView(this).apply {
-        layoutManager = GridLayoutManager(context, max(4, resources.displayMetrics.widthPixels / dp(96)))
+        layoutManager = GridLayoutManager(context, span())
         clipToPadding = false
         pad(10, 4)
         adapter = Rv({ cards().size }, { tile(-1, ratio) }, { v, i ->
@@ -886,7 +928,7 @@ class Main : AppCompatActivity() {
 
     private fun item(id: String) {
         begin()
-        val rv = RecyclerView(this).apply { layoutManager = LinearLayoutManager(context) }
+        val rv = list(900).apply { layoutManager = LinearLayoutManager(context) }
         show(col(subHeader(""), rv.lp(-1, 0, 1f)))
         load("/api/items/$id?expanded=1", label = getString(R.string.label_title)) { renderItem(rv, it) }
     }
@@ -905,12 +947,25 @@ class Main : AppCompatActivity() {
             elevation = dp(6).toFloat()
         }
         Covers.load(cover, c.id)
+        val centered = mutableListOf<View>() // centered under the cover, aligned to its side beside it
         val head = col(
-            cover.lp(-2, -2, m = 8),
-            text(c.title, M.attr.textAppearanceHeadlineSmall).apply { gravity = Gravity.CENTER }.pad(0, 4),
-            text(c.sub, M.attr.textAppearanceTitleMedium, 2, muted = true).apply { gravity = Gravity.CENTER },
-            pad = 16,
-        ).apply { gravity = Gravity.CENTER_HORIZONTAL }
+            text(c.title, M.attr.textAppearanceHeadlineSmall).also { centered += it }.pad(0, 4),
+            text(c.sub, M.attr.textAppearanceTitleMedium, 2, muted = true).also { centered += it },
+        )
+        // Cover beside the details when the page has room for both (iOS: 560 points, details 400), unless the text is
+        // too big for half of it. The page lays this out from its own width, so folding or rotating keeps it.
+        val top = Flip(this, { it >= dp(560) && resources.configuration.fontScale < 1.5f }) { side, width ->
+            val w = min(dp(300), width - paddingLeft - paddingRight - dp(400))
+            cover.layoutParams = LinearLayout.LayoutParams(if (side) w else -2, -2).apply {
+                setMargins(dp(8), dp(8), dp(8), dp(8))
+                marginEnd = dp(if (side) 24 else 8) // between the cover and the details, on either side in RTL
+            }
+            cover.maxHeight = dp(if (side) 480 else 300)
+            head.layoutParams = LinearLayout.LayoutParams(if (side) 0 else -1, -2, if (side) 1f else 0f)
+            gravity = if (side) Gravity.TOP else Gravity.CENTER_HORIZONTAL
+            head.gravity = if (side) Gravity.START else Gravity.CENTER_HORIZONTAL
+            centered.forEach { v -> if (v is TextView) v.gravity = if (side) Gravity.START else Gravity.CENTER else (v as LinearLayout).gravity = if (side) Gravity.START or Gravity.CENTER_VERTICAL else Gravity.CENTER }
+        }.apply { addView(cover); addView(head) }.pad(16)
 
         val fav = icon(if (Abs.isFav(c.id)) R.drawable.i_favorite_fill else R.drawable.i_favorite,
             getString(if (Abs.isFav(c.id)) R.string.action_remove_favorite else R.string.action_add_favorite)) {}
@@ -948,7 +1003,7 @@ class Main : AppCompatActivity() {
             val p = Abs.pct(c.id) ?: 0.0
             val meta = listOfNotNull(Abs.fmt(n.duration), resources.getQuantityString(R.plurals.files_count, ts.size, ts.size).takeIf { ts.size > 1 },
                 if (p >= 1) getString(R.string.progress_finished) else if (p > 0) getString(R.string.progress_done, (p * 100).toInt()) else null)
-            head.addView(text(meta.joinToString(" · "), muted = true).apply { gravity = Gravity.CENTER }.pad(0, 6))
+            head.addView(text(meta.joinToString(" · "), muted = true).also { centered += it }.pad(0, 6))
             val dl = dlView()
             fun updDl() = bindDl(dl, n)
             updDl()
@@ -956,16 +1011,16 @@ class Main : AppCompatActivity() {
             onDlTick = { updDl() }
             val play = button(getString(if (p > 0 && p < 1) R.string.action_resume else R.string.action_play), R.drawable.i_play_arrow_fill) { play(n) }
             play.isEnabled = ts.isNotEmpty()
-            if (ts.isEmpty()) head.addView(text(getString(R.string.no_audio), muted = true))
-            head.addView(row(play.lp(-2, -2), dl, fav, share).apply { gravity = Gravity.CENTER }.pad(0, 8))
+            if (ts.isEmpty()) head.addView(text(getString(R.string.no_audio), muted = true).also { centered += it })
+            head.addView(row(play.lp(-2, -2), dl, fav, share).also { centered += it }.pad(0, 8))
         } else {
             val a = m.getJSONArray("episodes")
             val list = (0 until a.length()).map { a.getJSONObject(it) }.filter { it.has("audioFile") }
                 .filter { !Abs.offline || Abs.done(c.id, Abs.track(it.getJSONObject("audioFile"), 0.0)) }.sortedByDescending { it.optLong("publishedAt") }
             eps = list.map { Now(c.id, it.getString("id"), it.str("title"), c.title, listOf(Abs.track(it.getJSONObject("audioFile"), 0.0))) }
             val dates = list.map { it.optLong("publishedAt").takeIf { t -> t > 0 }?.let { t -> DateUtils.formatDateTime(this, t, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) } }
-            head.addView(text(resources.getQuantityString(R.plurals.episodes_count, eps.size, eps.size), muted = true).apply { gravity = Gravity.CENTER }.pad(0, 6))
-            head.addView(row(fav, share).apply { gravity = Gravity.CENTER })
+            head.addView(text(resources.getQuantityString(R.plurals.episodes_count, eps.size, eps.size), muted = true).also { centered += it }.pad(0, 6))
+            head.addView(row(fav, share).also { centered += it })
             val ad = Rv({ eps.size }, { episodeRow() }, { v, i -> bindEpisode(v, eps[i], dates[i]) })
             onDl = { ad.notifyDataSetChanged() }
             onDlTick = { if (Dl.jobs.any { it.n.item == c.id }) ad.notifyDataSetChanged() }
@@ -976,8 +1031,8 @@ class Main : AppCompatActivity() {
             setOnClickListener { maxLines = if (maxLines == 4) Int.MAX_VALUE else 4 }
         }.pad(4, 8))
         if (!book) head.addView(text(getString(R.string.section_episodes), M.attr.textAppearanceTitleMedium).lp().pad(0, 8))
-        head.layoutParams = RecyclerView.LayoutParams(-1, -2)
-        val one = Rv({ 1 }, { head.also { (it.parent as? ViewGroup)?.removeView(it) } }, { _, _ -> })
+        top.layoutParams = RecyclerView.LayoutParams(-1, -2)
+        val one = Rv({ 1 }, { top.also { (it.parent as? ViewGroup)?.removeView(it) } }, { _, _ -> })
         val position = rv.layoutManager?.onSaveInstanceState()
         rv.adapter = epAdapter?.let { ConcatAdapter(one, it) } ?: one
         position?.let { rv.layoutManager?.onRestoreInstanceState(it) }
@@ -1075,7 +1130,7 @@ class Main : AppCompatActivity() {
 
     private fun updateDl() {
         val j = Dl.next ?: Dl.jobs.firstOrNull()
-        dlBar.isVisible = j != null && Abs.me != null && nav.isVisible
+        dlBar.isVisible = j != null && Abs.me != null && signedIn
         if (j != null) {
             if (!Covers.isBound(dlCover, j.n.item)) Covers.load(dlCover, j.n.item)
             dlTitle.text = j.n.title
@@ -1170,7 +1225,7 @@ class Main : AppCompatActivity() {
     private fun play(n: Now, captured: Abs.Scope = Abs.scope(playback = true)) = preparePlay(n.key, captured) { n }
 
     private fun preparePlay(key: String, captured: Abs.Scope, get: (Abs.Scope) -> Now) {
-        if (captured != Abs.scope(playback = true) || Abs.loginPending || !nav.isVisible) return
+        if (captured != Abs.scope(playback = true) || Abs.loginPending || !signedIn) return
         if (pendingPlay == key && pendingPlayScope == captured) return
         pendingPlay = key
         pendingPlayScope = captured
@@ -1218,7 +1273,7 @@ class Main : AppCompatActivity() {
         val captured = Abs.scope(playback = true)
         Abs.ifCurrent(captured) {
             val c = ctl ?: return@ifCurrent
-            if (c.mediaItemCount > 0 || Abs.me == null || Abs.loginPending || !nav.isVisible) return@ifCurrent
+            if (c.mediaItemCount > 0 || Abs.me == null || Abs.loginPending || !signedIn) return@ifCurrent
             val n = Abs.now ?: Abs.loadNow() ?: return@ifCurrent
             // Show the last title right away from this device's position, then let the server move it on.
             start(n, Abs.localPos(n, captured)?.time ?: 0.0, play = false, captured = captured)
@@ -1235,7 +1290,7 @@ class Main : AppCompatActivity() {
     }
 
     private fun start(n: Now, t: Double, play: Boolean = true, captured: Abs.Scope) = Abs.ifCurrent(captured) {
-        if (Abs.me == null || Abs.loginPending || !nav.isVisible) return@ifCurrent
+        if (Abs.me == null || Abs.loginPending || !signedIn) return@ifCurrent
         val c = ctl ?: return@ifCurrent toast(getString(R.string.player_not_ready))
         Abs.now?.let { old -> if (old.key != n.key && c.mediaItemCount > 0 && Abs.nowScope == captured) Abs.pos(c, old).let { p -> Abs.push(old, p, false) } }
         Abs.bindPlayback(n, captured)
@@ -1248,7 +1303,7 @@ class Main : AppCompatActivity() {
         if (!play) return@ifCurrent updatePlayer()
         c.play()
         updatePlayer()
-        if (stack.isEmpty() && nav.selectedItemId == 0) home()
+        if (stack.isEmpty() && tabId == 0) home()
     }
 
     private fun seek(t: Double) {
@@ -1273,7 +1328,7 @@ class Main : AppCompatActivity() {
     private fun updatePlayer() {
         val c = ctl
         val n = Abs.now
-        mini.isVisible = c != null && n != null && c.mediaItemCount > 0 && Abs.me != null && nav.isVisible
+        mini.isVisible = c != null && n != null && c.mediaItemCount > 0 && Abs.me != null && signedIn
         if (c == null || n == null || c.mediaItemCount == 0) return
         val pos = Abs.pos(c, n)
         val playing = !Util.shouldShowPlayButton(c)
@@ -1293,8 +1348,7 @@ class Main : AppCompatActivity() {
     private fun openSheet() {
         val n = Abs.now ?: return
         val d = BottomSheetDialog(this)
-        val w = min(resources.displayMetrics.widthPixels - dp(64), dp(360))
-        val cover = Cover(this).lp(w, w, m = 8)
+        val cover = Cover(this)
         Covers.load(cover, n.item)
         val title = text(n.title, M.attr.textAppearanceHeadlineSmall, 2).apply { gravity = Gravity.CENTER }
         val sub = text(n.author, M.attr.textAppearanceTitleMedium, 1, muted = true).apply { gravity = Gravity.CENTER }
@@ -1335,11 +1389,26 @@ class Main : AppCompatActivity() {
             View(this).lp(dp(72), 1),
         ).apply { gravity = Gravity.CENTER; layoutDirection = View.LAYOUT_DIRECTION_LTR }
         // Media controls and the timeline stay left to right in RTL languages (Material bidirectionality guidance).
-        val body = col(
-            BottomSheetDragHandleView(this), cover, title.pad(16, 4), sub.pad(16, 0),
+        val panel = col(
+            title.pad(16, 4), sub.pad(16, 0),
             slider.lp(m = 0).pad(8, 12), row(el.lp(0, -2, 1f), rem).apply { layoutDirection = View.LAYOUT_DIRECTION_LTR }.pad(24, 0), controls.pad(0, 12),
-        ).apply { gravity = Gravity.CENTER_HORIZONTAL; setPadding(0, 0, 0, dp(24)) }
+        ).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        // A window wider than tall puts the cover beside the controls; it follows rotation and folding while open, and
+        // keeps the views (and a drag on the slider) as it flips.
+        val split = Flip(this, { it >= dp(560) && resources.configuration.run { screenWidthDp > screenHeightDp } }) { side, width ->
+            val size = if (side) minOf(dp(360), width * 2 / 5, dp(resources.configuration.screenHeightDp - 120)).coerceAtLeast(dp(120))
+                else min(width - dp(64), dp(360))
+            cover.layoutParams = LinearLayout.LayoutParams(size, size).apply {
+                setMargins(dp(8), dp(8), dp(8), dp(8))
+                marginStart = dp(if (side) 24 else 8)
+            }
+            // stacked, the controls stay at a comfortable width (iOS: 560 points) in a wide portrait sheet
+            panel.layoutParams = LinearLayout.LayoutParams(if (side) 0 else min(width, dp(560)), -2, if (side) 1f else 0f)
+            gravity = if (side) Gravity.CENTER_VERTICAL else Gravity.CENTER_HORIZONTAL
+        }.apply { addView(cover); addView(panel) }
+        val body = col(BottomSheetDragHandleView(this), split).apply { gravity = Gravity.CENTER_HORIZONTAL; setPadding(0, 0, 0, dp(24)) }
         d.setContentView(NestedScrollView(this).apply { addView(body) })
+        d.behavior.maxWidth = dp(840) // Material's 640dp leaves no room for the cover beside the controls
         d.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         d.behavior.skipCollapsed = true
         sheet = { c, now, pos, playing ->

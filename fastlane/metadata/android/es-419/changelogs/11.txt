@@ -1,0 +1,1 @@
+ABS+ ahora aprovecha al máximo las tabletas y los plegables, con una barra lateral para navegar, la portada junto a los detalles de cada título y un reproductor que pone la portada al lado de sus controles en pantallas anchas. Al girar, plegar o desplegar tu dispositivo, sigues en la misma página, con tu búsqueda y tu reproducción tal como estaban.

@@ -99,7 +99,7 @@ def demo_status_bar():
 def sign_in():
     en = strings('values')
     adb('shell', 'cmd', 'locale', 'set-app-locales', APP, '--locales', 'en')
-    adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+    adb('shell', 'am', 'start', '-W', '-n', APP + '/.Main')  # not monkey, which won't run on a device with no hardware keys
     for hint, value in (('hint_server_url', os.environ['ABS_URL']), ('hint_username', os.environ['ABS_USER']), ('hint_password', os.environ['ABS_PASS'])):
         field = find(exactly(en[hint]))
         tap(field)
@@ -126,6 +126,10 @@ def sign_in():
         if not done():
             raise SystemExit(f'typing {hint} failed')
     adb('shell', 'input', 'keyevent', '111')  # escape: hide the keyboard
+    time.sleep(1)
+    if b'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'):  # some keyboards ignore escape; back hides them
+        adb('shell', 'input', 'keyevent', '4')
+        time.sleep(1)
     tap(find(exactly(en['action_sign_in'])))
     find(exactly(en['tab_library']))
     adb('shell', 'am', 'force-stop', APP)

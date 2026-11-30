@@ -67,7 +67,7 @@ final class Tour: XCTestCase {
         wait(app.buttons["Pause"], timeout: 20)
         shot("05-player")
         app.buttons["Forward 30 seconds"].firstMatch.tap()
-        app.swipeDown(velocity: .fast)
+        app.closeSheet()
 
         // favorites: add, check, remove
         tap(app.buttons["Add to favorites"])

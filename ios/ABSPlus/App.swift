@@ -59,6 +59,7 @@ struct RootView: View {
                     Tab("Series", systemImage: "square.stack", value: 2) { Stack { SeriesView() } }
                     Tab("Favorites", systemImage: "heart", value: 3) { Stack { FavoritesView() } }
                 }
+                .tabViewStyle(.sidebarAdaptable) // iPad: a tab bar that opens into a sidebar; iPhone: the tab bar
                 .id(app.mediaEpoch)
                 .tabViewBottomAccessory(isEnabled: player.now != nil) {
                     MiniPlayer().onTapGesture { full = true }
@@ -75,7 +76,7 @@ struct RootView: View {
                         .background(.red.gradient)
                     }
                 }
-                .sheet(isPresented: $full) { FullPlayer() }
+                .sheet(isPresented: $full) { FullPlayer().presentationSizing(.page) } // iPad: a page-sized sheet, not a small form
                 .task(id: app.mediaEpoch) {
                     let epoch = app.mediaEpoch
                     app.startProgressReplay()
@@ -201,6 +202,7 @@ struct MiniPlayer: View {
                 HStack(spacing: 10) {
                     Button { player.toggle() } label: { Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.title3) }
                         .accessibilityLabel(player.playing ? "Pause" : "Play")
+                        .keyboardShortcut(.space, modifiers: []) // a hardware keyboard (iPad) plays and pauses with Space
                     Button { player.skip(30) } label: { Image(systemName: "goforward.30").font(.title3) }
                         .accessibilityLabel("Forward 30 seconds")
                 }
@@ -230,6 +232,9 @@ struct FullPlayer: View {
             let side = regular && area.width > area.height
             let layout = side ? AnyLayout(HStackLayout(spacing: 40)) : AnyLayout(VStackLayout(spacing: 20))
             VStack(spacing: 20) {
+                // Regular width (an iPad's page sheet, a Duo's inner display) has height to spare: centered, not top-heavy.
+                // The spacer has its own slot, so the layout below keeps its identity when the size class changes.
+                if regular { Spacer(minLength: 0) }
                 layout {
                     Cover(id: n.item, radius: 16)
                         .frame(maxWidth: regular ? 440 : 340)
@@ -285,6 +290,7 @@ struct FullPlayer: View {
                 Image(systemName: player.playing ? "pause.circle.fill" : "play.circle.fill").font(.system(size: 76))
             }
             .accessibilityLabel(player.playing ? "Pause" : "Play")
+            .keyboardShortcut(.space, modifiers: [])
             Spacer()
             Button { player.skip(30) } label: { Image(systemName: "goforward.30").font(.system(size: 32)) }
                 .accessibilityLabel("Forward 30 seconds")

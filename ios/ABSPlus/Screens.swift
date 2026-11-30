@@ -17,7 +17,7 @@ struct HomeView: View {
         let regular = size == .regular
         // Regular width with room for two rows side by side puts recently played in two columns, unless the text is too
         // big for half the width.
-        let columns = Array(repeating: GridItem(.flexible(), spacing: 24, alignment: .top), count: regular && room >= 560 && !type.isAccessibilitySize ? 2 : 1)
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 24, alignment: .top), count: regular && room >= 560 && !type.isAccessibilitySize && hist.count > 1 ? 2 : 1)
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
                 if !cont.isEmpty {

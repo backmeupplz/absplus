@@ -15,8 +15,8 @@ android {
         applicationId = "com.borodutch.absplus"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.2.5"
+        versionCode = 11
+        versionName = "1.3.0"
     }
     // Without the key (e.g. on F-Droid's build server) release builds come out unsigned.
     signingConfigs {

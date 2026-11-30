@@ -7,6 +7,7 @@
 # ones come from ios/store-shots.sh). A device with no folder is skipped. Writes JPEGs to
 #   appstore/screenshots/<locale>/<n>.jpg                     iPhone 6.9" (1320x2868), uploaded by listings.py
 #   appstore/screenshots/<locale>/duo-outer|duo-inner/<n>.jpg  iPhone Duo (1398x2034 and 2853x2007), kept in the repo
+#   appstore/screenshots/<locale>/ipad-13/<n>.jpg              13" iPad (2064x2752), uploaded by listings.py
 #   fastlane/metadata/android/<Play code>/images/{phone,sevenInch,tenInch}Screenshots/<n>.jpg and featureGraphic.jpg
 # and prints a JSON report; exits 1 if any check fails. Shared with Quilcast's scripts/shots/compose.py: the checks and
 # the Chrome runner below the frames are the same.
@@ -22,6 +23,7 @@ TARGETS = {
     'ios': (1320, 2868, 'ios'),  # iPhone 6.9"
     'duo-outer': (1398, 2034, 'duo'),  # iPhone Duo cover display
     'duo-inner': (2853, 2007, 'duo-inner'),  # iPhone Duo inner display, landscape: the app shows landscape on it
+    'ipad-13': (2064, 2752, 'ipad'),  # 13" iPad, portrait
     'phone': (1080, 2160, 'phone'),  # Play phone
     'tab7': (1200, 1920, 'tab7'),  # Play 7" tablet
     'tab10': (1600, 2560, 'tab10'),  # Play 10" tablet
@@ -122,7 +124,7 @@ def jobs():
                 img = (glob.glob(os.path.join(raw, device, ui, f'{n}-*.png')) or [os.path.join(raw, device, ui, f'{n}-?.png')])[0]
                 if target == 'ios':
                     out = os.path.join(repo, 'appstore/screenshots', loc, f'{n}.jpg')
-                elif target.startswith('duo'):
+                elif target.startswith(('duo', 'ipad')):
                     out = os.path.join(repo, 'appstore/screenshots', loc, target, f'{n}.jpg')
                 else:
                     sub = {'phone': 'phoneScreenshots', 'tab7': 'sevenInchScreenshots', 'tab10': 'tenInchScreenshots'}[target]

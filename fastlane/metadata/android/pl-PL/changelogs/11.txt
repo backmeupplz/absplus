@@ -1,0 +1,1 @@
+ABS+ w pełni wykorzystuje teraz tablety i składane urządzenia: ma boczny pasek nawigacji, okładkę obok szczegółów każdego tytułu i odtwarzacz, który na szerokim ekranie umieszcza okładkę obok przycisków. Gdy obracasz, składasz lub rozkładasz urządzenie, zostajesz na tej samej stronie, a wyszukiwanie i odtwarzanie pozostają bez zmian.

@@ -176,3 +176,72 @@ fun Context.errorText(e: Throwable): String = when (e) {
 /** A rejected certificate or host name. Other TLS errors, handshake ones included, are usually dropped connections. */
 fun certificateFailure(e: Throwable) = e is javax.net.ssl.SSLPeerUnverifiedException || e is javax.net.ssl.SSLException &&
     generateSequence(e.cause) { it.cause }.take(16).any { it is java.security.cert.CertificateException || it is java.security.cert.CertPathValidatorException }
+
+// --- layouts that follow their own width, so rotating, folding or resizing the window needs no rebuild
+
+/** Window at least 600dp wide (tablet, unfolded foldable, wide split screen): navigation rail and bigger tiles. */
+fun Context.wide() = resources.configuration.screenWidthDp >= 600
+
+/** Pads a scrolling page so its content stays at most [max] px wide in the middle of a wider window, while it still
+ * scrolls edge to edge (iOS's readable()). Phones are narrower than any [max] used, so it changes nothing there. */
+private fun View.cap(widthSpec: Int, max: Int) {
+    val side = ((View.MeasureSpec.getSize(widthSpec) - max) / 2).coerceAtLeast(0)
+    if (paddingStart != side || paddingEnd != side) setPaddingRelative(side, paddingTop, side, paddingBottom)
+}
+
+fun Context.page(v: View, max: Int = 640) = object : androidx.core.widget.NestedScrollView(this) {
+    override fun onMeasure(w: Int, h: Int) { cap(w, dp(max)); super.onMeasure(w, h) }
+}.apply { clipToPadding = false; addView(v) }
+
+fun Context.list(max: Int) = object : RecyclerView(this) {
+    override fun onMeasure(w: Int, h: Int) { cap(w, dp(max)); super.onMeasure(w, h) }
+}.apply { clipToPadding = false }
+
+/** A row while [side] says so for its width, otherwise a column; [flip] resizes and realigns the children whenever
+ * the width or the answer changes. It decides while measuring, so rotating or folding needs no rebuild. */
+class Flip(c: Context, private val side: (width: Int) -> Boolean, private val flip: Flip.(side: Boolean, width: Int) -> Unit) : LinearLayout(c) {
+    private var last: Triple<Int, Boolean, Int>? = null
+    override fun onMeasure(w: Int, h: Int) {
+        val width = MeasureSpec.getSize(w)
+        val s = side(width)
+        val key = Triple(width, s, resources.configuration.screenHeightDp) // [flip] may size by the window's height
+        if (last != key) {
+            last = key
+            orientation = if (s) HORIZONTAL else VERTICAL
+            flip(s, width)
+        }
+        super.onMeasure(w, h)
+    }
+}
+
+/** Children in two equal columns when at least [min] px wide, otherwise in one (iOS's recently played grid). */
+class Columns(c: Context, private val min: Int) : ViewGroup(c) {
+    private var n = 1
+    override fun onMeasure(w: Int, h: Int) {
+        val width = MeasureSpec.getSize(w)
+        n = if (width >= min && childCount > 1) 2 else 1 // one child (the empty message) keeps the whole width
+        val spec = MeasureSpec.makeMeasureSpec(width / n, MeasureSpec.EXACTLY)
+        var height = 0
+        var row = 0
+        for (i in 0 until childCount) {
+            val v = getChildAt(i).apply { measure(spec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)) }
+            row = maxOf(row, v.measuredHeight)
+            if (i % n == n - 1 || i == childCount - 1) { height += row; row = 0 }
+        }
+        setMeasuredDimension(width, height)
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val cw = (r - l) / n
+        val rtl = layoutDirection == View.LAYOUT_DIRECTION_RTL
+        var y = 0
+        for (start in 0 until childCount step n) {
+            val row = (start until minOf(start + n, childCount)).map(::getChildAt)
+            row.forEachIndexed { k, v ->
+                val x = if (rtl) (r - l) - (k + 1) * cw else k * cw
+                v.layout(x, y, x + v.measuredWidth, y + v.measuredHeight)
+            }
+            y += row.maxOf { it.measuredHeight }
+        }
+    }
+}

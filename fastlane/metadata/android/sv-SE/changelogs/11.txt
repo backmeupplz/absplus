@@ -1,0 +1,1 @@
+ABS+ utnyttjar nu surfplattor och vikbara enheter fullt ut, med ett sidofält för navigering, omslaget bredvid detaljerna för varje titel och en spelare som lägger omslaget bredvid kontrollerna på breda skärmar. När du vrider, viker ihop eller fäller ut enheten stannar du på samma sida, och din sökning och uppspelning är som de var.

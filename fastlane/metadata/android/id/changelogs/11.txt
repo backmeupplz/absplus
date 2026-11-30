@@ -1,0 +1,1 @@
+ABS+ kini memanfaatkan tablet dan perangkat lipat sepenuhnya, dengan bilah samping untuk navigasi, sampul di samping detail setiap judul, dan pemutar yang menempatkan sampul di sebelah kontrolnya di layar lebar. Saat Anda memutar, melipat, atau membuka perangkat, Anda tetap di halaman yang sama, dengan pencarian dan pemutaran seperti semula.
