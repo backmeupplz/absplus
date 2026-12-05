@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone で Audiobookshelf をオフライン再生する方法 | ABS+</title>
+<meta name="description" content="ABS+(無料・2.4 MB・課金なし)を使って iPhone で Audiobookshelf のライブラリをダウンロードし、オフラインで聴く手順。2026年12月3日に v1.3.0 のソースで確認済み。">
+<meta property="og:title" content="iPhone で Audiobookshelf をオフライン再生する方法 | ABS+">
+<meta property="og:description" content="ABS+ を使えば、Audiobookshelf サーバーのオーディオブックやポッドキャストエピソードを iPhone に無料でダウンロードできます。自動オフラインモードと送信キューでの進捗同期に対応します。">
+<meta property="og:image" content="https://absplus.app/og/ja/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://absplus.app/ja/offline-iphone/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:site_name" content="ABS+">
+<meta property="og:image:alt" content="ABS+：Android と iPhone で使える、Audiobookshelf 用の軽快でシンプルなオーディオブック・ポッドキャストプレーヤー。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iPhone で Audiobookshelf をオフライン再生する方法 | ABS+">
+<meta name="twitter:description" content="ABS+ を使えば、Audiobookshelf サーバーのオーディオブックやポッドキャストエピソードを iPhone に無料でダウンロードできます。自動オフラインモードと送信キューでの進捗同期に対応します。">
+<meta name="twitter:image" content="https://absplus.app/og/ja/home.jpg">
+<meta name="twitter:image:alt" content="ABS+：Android と iPhone で使える、Audiobookshelf 用の軽快でシンプルなオーディオブック・ポッドキャストプレーヤー。">
+<link rel="canonical" href="https://absplus.app/ja/offline-iphone/">
+<link rel="alternate" hreflang="en" href="https://absplus.app/offline-iphone/">
+<link rel="alternate" hreflang="ar" href="https://absplus.app/ar/offline-iphone/">
+<link rel="alternate" hreflang="de" href="https://absplus.app/de/offline-iphone/">
+<link rel="alternate" hreflang="es" href="https://absplus.app/es/offline-iphone/">
+<link rel="alternate" hreflang="fr" href="https://absplus.app/fr/offline-iphone/">
+<link rel="alternate" hreflang="hi" href="https://absplus.app/hi/offline-iphone/">
+<link rel="alternate" hreflang="id" href="https://absplus.app/id/offline-iphone/">
+<link rel="alternate" hreflang="it" href="https://absplus.app/it/offline-iphone/">
+<link rel="alternate" hreflang="ja" href="https://absplus.app/ja/offline-iphone/">
+<link rel="alternate" hreflang="ko" href="https://absplus.app/ko/offline-iphone/">
+<link rel="alternate" hreflang="nl" href="https://absplus.app/nl/offline-iphone/">
+<link rel="alternate" hreflang="pl" href="https://absplus.app/pl/offline-iphone/">
+<link rel="alternate" hreflang="pt-BR" href="https://absplus.app/pt-br/offline-iphone/">
+<link rel="alternate" hreflang="pt-PT" href="https://absplus.app/pt-pt/offline-iphone/">
+<link rel="alternate" hreflang="ru" href="https://absplus.app/ru/offline-iphone/">
+<link rel="alternate" hreflang="sv" href="https://absplus.app/sv/offline-iphone/">
+<link rel="alternate" hreflang="th" href="https://absplus.app/th/offline-iphone/">
+<link rel="alternate" hreflang="tr" href="https://absplus.app/tr/offline-iphone/">
+<link rel="alternate" hreflang="uk" href="https://absplus.app/uk/offline-iphone/">
+<link rel="alternate" hreflang="vi" href="https://absplus.app/vi/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hans" href="https://absplus.app/zh-hans/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hant" href="https://absplus.app/zh-hant/offline-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://absplus.app/offline-iphone/">
+<meta name="theme-color" content="#F4F2FB">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+  :root {
+    --paper: #F4F2FB;
+    --ink: #1B1446;
+    --indigo: #4B35C9;
+    --amber: #FFC94D;
+    --muted: #5E577E;
+    --rule: #DDD8F0;
+    --tint: #EAE5FA;
+    --body: system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 18px; line-height: 1.6;
+    font-optical-sizing: auto; font-variation-settings: "opsz" 14;
+  }
+  a { color: var(--indigo); text-underline-offset: 3px; }
+  a:focus-visible, .store:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.02em; font-variation-settings: "opsz" 48; }
+  .wordmark span { color: var(--indigo); }
+  .top nav { display: flex; gap: 24px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: 16px; padding: 8px 0; }
+  .top nav a:hover { color: var(--ink); }
+
+  main.guide { padding: 8px 0 0; max-width: 46em; }
+  h1 {
+    font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -.035em; font-weight: 800;
+    font-variation-settings: "opsz" 96; margin: 0 0 20px; text-wrap: balance;
+  }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--muted); margin: 0 0 20px; }
+  .tested { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 44px; }
+  .store {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 18px; padding: 14px 24px 14px 20px; border-radius: 14px; min-height: 48px;
+  }
+  .store svg { width: 22px; height: 22px; flex: none; fill: var(--amber); }
+  .store:hover { background: #2a2068; }
+
+  .prose { padding: 40px 0 24px; border-top: 1px solid var(--rule); }
+  .prose h2 {
+    font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.02em; font-weight: 750;
+    font-variation-settings: "opsz" 72; margin: 40px 0 14px;
+  }
+  .prose h2:first-child { margin-top: 0; }
+  .prose h3 { font-size: 20px; line-height: 1.3; margin: 26px 0 8px; }
+  .prose p, .prose li { color: #3a335f; }
+  .prose ol, .prose ul { padding-inline-start: 24px; }
+  .prose li { margin-bottom: 10px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+    background: var(--tint); color: var(--ink); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+  }
+  .note { font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+  .table-wrap { margin: 20px 0 12px; }
+  table.cards { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+  table.cards th, table.cards td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.cards thead th { font-weight: 700; color: var(--ink); background: #FAF9FE; }
+  table.cards tbody tr:last-child td { border-bottom: 0; }
+  table.cards tr.us td { background: var(--tint); font-weight: 650; color: var(--ink); }
+
+  .cta { background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; margin: 40px 0 56px; }
+  .cta h2 { color: #fff; font-size: 26px; margin: 0 0 12px; }
+  .cta p { color: #d9d4f5; margin: 0 0 20px; }
+  .cta a:not(.store) { color: #fff; }
+  .cta .store { background: #fff; color: var(--ink); }
+  .cta .store:hover { background: var(--amber); }
+
+  footer { border-top: 1px solid var(--rule); padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 14px; }
+  footer .links a { padding: 4px 0; }
+  footer p { margin: 0; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    .lead { font-size: 18px; }
+    .top nav { gap: 16px; }
+    table.cards { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+    table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards tr { background: #fff; border: 1px solid var(--rule); border-radius: 16px; margin: 0 0 12px; padding: 6px 0; }
+    table.cards tr.us { background: var(--tint); border-color: #c7bcf0; }
+    table.cards td { border: 0; padding: 7px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: end; }
+    table.cards td::before { content: attr(data-label); font-weight: 700; color: var(--ink); text-align: start; }
+    .cta { padding: 24px 20px; }
+  }
+  nav.langs{display:flex;flex-wrap:wrap;gap:4px 8px;margin:20px 0 0;padding:0}nav.langs a{display:inline-block;padding:4px 8px;min-height:32px;border-radius:6px}nav.langs a[aria-current]{font-weight:700;text-decoration:none;color:inherit}h1,h2,p,li{overflow-wrap:break-word;hyphens:auto}h1,h2,.privacy p.big{letter-spacing:0}h1{line-height:1.3}h2{line-height:1.35}h1{max-width:12em}h2,.privacy p.big{max-width:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "inLanguage": "ja", "name": "iPhone で Audiobookshelf のライブラリをオフライン再生する方法", "description": "ABS+ を使って自分の Audiobookshelf サーバーからオーディオブックやポッドキャストのエピソードを iPhone にダウンロードし、自動オフラインモードとキューによる進捗同期で聴く手順。", "totalTime": "PT3M", "supply": [{"@type": "HowToSupply", "name": "Audiobookshelf サーバーの URL とアカウント"}, {"@type": "HowToSupply", "name": "iOS 26.1 以降を搭載した iPhone"}], "tool": [{"@type": "HowToTool", "name": "ABS+ Audiobookshelf用プレーヤー(iOS App Store)"}], "step": [{"@type": "HowToStep", "name": "App Store から ABS+ をインストールする", "text": "iOS の App Store から ABS+ Audiobookshelf用プレーヤー(2.4 MB・無料)をダウンロードし、Audiobookshelf のサーバーアドレス、ユーザー名、パスワードでログインします。"}, {"@type": "HowToStep", "name": "本やポッドキャストのエピソードをダウンロードする", "text": "任意のオーディオブックやポッドキャストのエピソードを開き、ダウンロードボタンをタップします。ABS+ はサーバー上の全音声トラックをキューに入れ、ダウンロード済みファイルを iCloud バックアップの対象外に保ちます。"}, {"@type": "HowToStep", "name": "オフラインで自動的に聴き続ける", "text": "サーバーに接続できないときは ABS+ が自動でオフラインモードに切り替わり、ライブラリに「ダウンロード済み」を表示し、最近再生した項目・お気に入り・ポッドキャストのエピソードをダウンロード済みのファイルだけに絞り込みます。"}, {"@type": "HowToStep", "name": "オンライン復帰時に再生進捗を同期する", "text": "オフライン中の再生位置の更新はローカルのアウトボックスに保存され、通信が回復すると自動で Audiobookshelf サーバーへ送信されます。"}, {"@type": "HowToStep", "name": "端末内のダウンロードを管理または削除する", "text": "「設定」から「ダウンロード」を開くと、使用容量の確認、一時停止した転送の再試行、左スワイプでのタイトル削除、「すべて削除」が行えます。ダウンロードを削除してもサーバー上のファイルは消えません。"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "公式の Audiobookshelf iOS アプリをインストールできないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式の Audiobookshelf iOS アプリは現在も App Store ではなく Apple の TestFlight で配布されており、2026年12月3日に TestFlight の参加リンクを確認した時点では、ベータ版が満員になっていました。"}}, {"@type": "Question", "name": "ABS+ で iPhone にオフラインダウンロードするには料金がかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ABS+ は App Store で無料公開されている MIT ライセンスのアプリで、オーディオブックとポッドキャストのオフラインダウンロードが最初から含まれています。サブスクリプションもアプリ内課金も広告もありません。"}}, {"@type": "Question", "name": "ダウンロードしたオーディオブックで iCloud バックアップがいっぱいになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ABS+ はダウンロード済みメディアの保存先ディレクトリに isExcludedFromBackup を設定しているため、いつでもサーバーから再ダウンロードできる大きな音声ファイルを iOS が iCloud バックアップに含めることはありません。"}}, {"@type": "Question", "name": "飛行機の中で聴いた再生位置はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ABS+ は再生位置の更新を毎回 iPhone 上のアトミックなローカルスナップショットと未送信アウトボックスに保存します。Audiobookshelf サーバーに再びつながると、たまった進捗を自動再試行つきで送信するため、Web プレーヤーや他の端末でも同じ秒数から続きを聴けます。"}}, {"@type": "Question", "name": "ABS+ からログアウトするとダウンロードしたファイルは消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ログアウトすると認証情報、トークン、一時的な再開用アーカイブは消去されますが、完了済みのダウンロードはサーバー URL とアカウント ID にひもづいた状態で端末内に残ります。空き容量を増やしたいときは、設定 → ダウンロードからタイトルを削除してください。サーバー側のファイルには一切影響しません。"}}]}</script>
+<script defer src="https://lumen.borodutch.com/l.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/ja/" aria-label="ABS+ ホーム">
+      <img src="/img/icon-80.webp" alt="" width="40" height="40">
+      <span class="wordmark" dir="ltr">ABS<span>+</span></span>
+    </a>
+    <nav><a href="/ja/tools/listening-time/">計算ツール</a><a href="https://github.com/backmeupplz/absplus">GitHub</a><a href="/privacy/">プライバシー</a></nav>
+  </header>
+
+  <main class="guide">
+    <h1>iPhone で Audiobookshelf のライブラリをオフライン再生する</h1>
+    <p class="lead">TestFlight の空きを待ったりサブスクリプション料を払ったりせずに iPhone で Audiobookshelf サーバーをオフライン再生するには、<a href="https://apps.apple.com/app/id6818353284">App Store から ABS+</a>(無料・2.4 MB・iOS 26.1 以降)をインストールし、自分のサーバーにログインして、好きな本やポッドキャストのエピソードのダウンロードボタンをタップするだけです。通信が切れると ABS+ は自動でオフラインモードに切り替わり、ダウンロード済みの音声ファイルをひと続きのタイムラインとして再生しながら、再生位置の更新をローカルの送信キューにためてサーバーと再接続したときに同期します。</p>
+    <p class="tested">2026年12月3日に、ABS+ 1.3.0(<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> の iOS Swift ソース：<code>Abs.swift</code>、<code>DownloadRetry.swift</code>、<code>Progress.swift</code>、<code>Screens.swift</code>、<code>RETAINED_DOWNLOADS.md</code>)、Apple の公開 App Store Lookup API、および Audiobookshelf 公式 TestFlight 参加ページをもとに確認しました。今回の確認は iPhone 実機ではなく、公開されているソースコードとストアのエンドポイントに対して行っています。</p>
+
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id6818353284">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
+        App Store で ABS+ を入手
+      </a>
+    </div>
+
+    <article class="prose">
+      <h2>iPhone 用 Audiobookshelf オフライン対応アプリの比較</h2>
+      <p>公式の Audiobookshelf iOS アプリは現在も TestFlight で配布されており、2026年12月3日に<a href="https://testflight.apple.com/join/wiic7QIW">公式 TestFlight ページ</a>を確認したところ「This beta is full.」(このベータ版は満員です)と表示されていました。同日に Apple の App Store API で確認したネイティブの App Store クライアントの中で、サブスクリプションも有料アンロックもなしでオフラインダウンロードが無料なのは ABS+ だけです。</p>
+
+      <div class="table-wrap">
+        <table class="cards">
+          <thead>
+            <tr>
+              <th>アプリ</th>
+              <th>オフラインダウンロード</th>
+              <th>アプリサイズ</th>
+              <th>必要な iOS</th>
+              <th>オープンソース</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="us">
+              <td data-label="アプリ">ABS+ (v1.3.0)</td>
+              <td data-label="オフラインダウンロード">無料</td>
+              <td data-label="アプリサイズ">2.4 MB</td>
+              <td data-label="必要な iOS">iOS 26.1</td>
+              <td data-label="オープンソース">あり(MIT)</td>
+            </tr>
+            <tr>
+              <td data-label="アプリ">plappa (v1.6.4)</td>
+              <td data-label="オフラインダウンロード">有料アンロック</td>
+              <td data-label="アプリサイズ">49.0 MB</td>
+              <td data-label="必要な iOS">iOS 16.0</td>
+              <td data-label="オープンソース">なし</td>
+            </tr>
+            <tr>
+              <td data-label="アプリ">ShelfPlayer (v3.3.1)</td>
+              <td data-label="オフラインダウンロード">サブスクリプション</td>
+              <td data-label="アプリサイズ">65.1 MB</td>
+              <td data-label="必要な iOS">iOS 26.0</td>
+              <td data-label="オープンソース">なし</td>
+            </tr>
+            <tr>
+              <td data-label="アプリ">公式 ABS iOS</td>
+              <td data-label="オフラインダウンロード">ベータ満員</td>
+              <td data-label="アプリサイズ">TestFlight</td>
+              <td data-label="必要な iOS">TestFlight</td>
+              <td data-label="オープンソース">あり(GPL-3.0)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">アプリのバージョン、ダウンロードサイズ、最低 iOS 要件は 2026年12月3日に Apple の米国 iTunes Lookup API から取得しました(ABS+ ID 6818353284、plappa ID 6475201956、ShelfPlayer ID 6475221163)。plappa の App Store ページには、オフラインダウンロードに買い切り課金または自動更新サブスクリプションが必要と記載されており、ShelfPlayer はオフライン再生を有料サブスクリプションに含めています。インストール前に対応 iOS をご確認ください。ABS+ は iOS 26.1 以降が必要ですが、plappa は iOS 16.0 から対応しています。</p>
+
+      <h2>手順：ABS+ で iPhone にダウンロードしてオフライン再生する</h2>
+      <ol>
+        <li><strong>ABS+ をインストールしてサーバーにログインする。</strong>App Store から <a href="https://apps.apple.com/app/id6818353284">ABS+ Audiobookshelf用プレーヤー</a> をインストールします(2026年10月11日公開。v1.3.0 では iPad 向けのネイティブなサイドバーと分割レイアウトも追加されました)。Audiobookshelf のサーバー URL、ユーザー名、パスワードを入力してください。ABS+ が通信するのはあなたのサーバーだけで、ログイントークンは iOS の Keychain に保存され、パスワードは一切保存されません。</li>
+        <li><strong>オーディオブック丸ごと、またはポッドキャストの1エピソードをダウンロードする。</strong>任意の本やポッドキャストのエピソードを開き、「再生」の横にあるダウンロードボタンをタップします。ABS+ はサーバーの <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> エンドポイントから各トラックを取得し、ダウンロードキューを永続ストレージに記録してアプリを再起動しても途中のキューを引き継ぎ、複数ファイルの本をひと続きの再生タイムラインにまとめます。</li>
+        <li><strong>中断された転送は自動で再開させる。</strong>ダウンロードの途中で Wi-Fi が切れても、ABS+ は再開用データを <code>Application Support/resume</code> に保存し、待ち時間を延ばしながら最大5回まで自動で再試行します(必要ならセッショントークンも更新します)。それでも TLS 証明書エラーや HTTP エラー、ログイン期限切れなどで失敗した場合は、正確なエラー理由とともに一時停止し、<strong>設定 &rarr; ダウンロード</strong>の該当タイトルの横に<strong>再試行</strong>ボタンを表示します。</li>
+        <li><strong>オフライン時は自動でそのまま聴き続ける。</strong>アプリ内で機内モードのようなスイッチを切り替える必要はありません。サーバーへの接続でネットワークエラーが起きると、ABS+ は自動的にオフラインモードに切り替わります。ライブラリ画面のタイトルが<strong>ダウンロード済み</strong>に変わり、最近再生した項目とお気に入りはダウンロード済みの作品だけに絞り込まれ、ポッドキャスト画面でもダウンロード済みのエピソードだけが表示されます。</li>
+        <li><strong>再接続すると進捗が自動でサーバーに同期される。</strong>オフライン中の再生位置の更新は、すべてローカルの進捗ファイルと未送信アウトボックス(<code>ProgressDisk</code>、<code>Progress.swift</code> 内)にアトミックに書き込まれます。iPhone が Audiobookshelf サーバーに再接続するとすぐに、ABS+ が指数バックオフ(再試行間隔は最大300秒)でアウトボックスを送信し、Web プレーヤーや同じサーバーにログインしている他の端末の位置を更新します。その本の進捗を連携アカウントと共有している場合は、キューにたまった更新内容も相手側のアカウントへ同期されます。</li>
+        <li><strong>容量の確認やダウンロードの削除も安全に行える。</strong><strong>設定 &rarr; ダウンロード</strong>を開くと、iPhone に保存されている合計アイテム数と使用容量(MB)を確認できます。タイトルを左にスワイプして<strong>削除</strong>をタップするか、<strong>すべて削除</strong>をタップしてダウンロード済みのファイルをまとめて消去できます。ダウンロードを削除しても消えるのは端末内のローカルコピーだけで、Audiobookshelf サーバー上のファイルは一切消えません。</li>
+      </ol>
+
+      <h2>ABS+ が iCloud 容量と複数サーバーのダウンロードを守る仕組み</h2>
+      <p>iOS 実装の2つの工夫によって、オフラインのオーディオブックでありがちなトラブルを防いでいます。まず、ABS+ はダウンロード済みメディア用フォルダに <code>isExcludedFromBackup = true</code> を設定している(<code>Abs.swift</code>)ため、旅行前に10 GB 分のオーディオブックをダウンロードしても iCloud バックアップの容量を圧迫しません。</p>
+      <p>次に、完了したダウンロードはサーバー URL と変更されない Audiobookshelf ユーザー ID の両方の SHA-256 ハッシュごとにディスク上で分離されています(<code>RETAINED_DOWNLOADS.md</code> に記載)。ABS+ からログアウトすると、ログイン情報、セッションキャッシュ、一時的な再開用アーカイブは削除されますが、完了済みのダウンロードはそのまま残ります(「ログアウトしますか？ダウンロード済みのコンテンツは削除されません。」)。同じサーバーとアカウントに再びログインすれば、ダウンロードし直さずに保持していたファイルへすぐ再接続されます。</p>
+
+      <h2>よくある質問</h2>
+      <h3>公式の Audiobookshelf iOS アプリをインストールできないのはなぜですか？</h3>
+      <p>公式の Audiobookshelf iOS アプリは現在も App Store ではなく Apple の TestFlight で配布されており、2026年12月3日に TestFlight の参加リンクを確認した時点では、ベータ版が満員になっていました。</p>
+
+      <h3>ABS+ で iPhone にオフラインダウンロードするには料金がかかりますか？</h3>
+      <p>いいえ。ABS+ は App Store で無料公開されている MIT ライセンスのアプリで、オーディオブックとポッドキャストのオフラインダウンロードが最初から含まれています。サブスクリプションもアプリ内課金も広告もありません。</p>
+
+      <h3>ダウンロードしたオーディオブックで iCloud バックアップがいっぱいになりますか？</h3>
+      <p>いいえ。ABS+ はダウンロード済みメディアの保存先ディレクトリに <code>isExcludedFromBackup</code> を設定しているため、いつでもサーバーから再ダウンロードできる大きな音声ファイルを iOS が iCloud バックアップに含めることはありません。</p>
+
+      <h3>飛行機の中で聴いた再生位置はどうなりますか？</h3>
+      <p>ABS+ は再生位置の更新を毎回 iPhone 上のアトミックなローカルスナップショットと未送信アウトボックスに保存します。Audiobookshelf サーバーに再びつながると、たまった進捗を自動再試行つきで送信するため、Web プレーヤーや他の端末でも同じ秒数から続きを聴けます。</p>
+
+      <h3>ABS+ からログアウトするとダウンロードしたファイルは消えますか？</h3>
+      <p>いいえ。ログアウトすると認証情報、トークン、一時的な再開用アーカイブは消去されますが、完了済みのダウンロードはサーバー URL とアカウント ID にひもづいた状態で端末内に残ります。空き容量を増やしたいときは、<strong>設定 &rarr; ダウンロード</strong>からタイトルを削除してください。サーバー側のファイルには一切影響しません。</p>
+    </article>
+
+    <section class="cta">
+      <h2>あなたの Audiobookshelf ライブラリをどこへでも</h2>
+      <p>ABS+ は、自分の Audiobookshelf サーバーで使える 2.4 MB のネイティブ iPhone・iPad アプリです。無料のオフラインダウンロード、自動進捗同期に対応し、トラッキングは一切ありません。フライトの予定がありますか？<a href="/ja/tools/listening-time/">オーディオブック再生速度・再生時間計算ツール</a>で、その本を聴き終えるのにかかる時間を確認してみてください。</p>
+      <a class="store" href="https://apps.apple.com/app/id6818353284">App Store から ABS+ をダウンロード</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a href="/ja/">ABS+ ホーム</a>
+      <a href="/ja/tools/listening-time/">オーディオブック再生時間計算</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="https://blog.absplus.app/">ブログ(英語)</a>
+      <a href="https://github.com/backmeupplz/absplus">GitHub のソースコード</a>
+      <a href="mailto:absplus@borodutch.com">absplus@borodutch.com</a>
+    </div>
+    <nav class="langs" aria-label="言語"><a href="/offline-iphone/" hreflang="en" lang="en">English</a> <a href="/ar/offline-iphone/" hreflang="ar" lang="ar">العربية</a> <a href="/de/offline-iphone/" hreflang="de" lang="de">Deutsch</a> <a href="/es/offline-iphone/" hreflang="es" lang="es">Español</a> <a href="/fr/offline-iphone/" hreflang="fr" lang="fr">Français</a> <a href="/hi/offline-iphone/" hreflang="hi" lang="hi">हिन्दी</a> <a href="/id/offline-iphone/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/it/offline-iphone/" hreflang="it" lang="it">Italiano</a> <a href="/ja/offline-iphone/" hreflang="ja" lang="ja" aria-current="page">日本語</a> <a href="/ko/offline-iphone/" hreflang="ko" lang="ko">한국어</a> <a href="/nl/offline-iphone/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/offline-iphone/" hreflang="pl" lang="pl">Polski</a> <a href="/pt-br/offline-iphone/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/pt-pt/offline-iphone/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/ru/offline-iphone/" hreflang="ru" lang="ru">Русский</a> <a href="/sv/offline-iphone/" hreflang="sv" lang="sv">Svenska</a> <a href="/th/offline-iphone/" hreflang="th" lang="th">ไทย</a> <a href="/tr/offline-iphone/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/offline-iphone/" hreflang="uk" lang="uk">Українська</a> <a href="/vi/offline-iphone/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="/zh-hans/offline-iphone/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/offline-iphone/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+
+    <p>ABS+ は独立したアプリであり、Audiobookshelf プロジェクトとは提携しておらず、公認も受けていません。</p>
+  </footer>
+</div>
+</body>
+</html>

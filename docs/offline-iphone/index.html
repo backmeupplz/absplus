@@ -13,6 +13,27 @@
 <meta property="og:url" content="https://absplus.app/offline-iphone/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:site_name" content="ABS+">
 <meta property="og:image:alt" content="ABS+: a fast, minimal audiobook and podcast player for Audiobookshelf, for Android and iPhone.">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,10 +42,34 @@
 <meta name="twitter:image" content="https://absplus.app/img/og.jpg">
 <meta name="twitter:image:alt" content="ABS+: a fast, minimal audiobook and podcast player for Audiobookshelf, for Android and iPhone.">
 <link rel="canonical" href="https://absplus.app/offline-iphone/">
+<link rel="alternate" hreflang="en" href="https://absplus.app/offline-iphone/">
+<link rel="alternate" hreflang="ar" href="https://absplus.app/ar/offline-iphone/">
+<link rel="alternate" hreflang="de" href="https://absplus.app/de/offline-iphone/">
+<link rel="alternate" hreflang="es" href="https://absplus.app/es/offline-iphone/">
+<link rel="alternate" hreflang="fr" href="https://absplus.app/fr/offline-iphone/">
+<link rel="alternate" hreflang="hi" href="https://absplus.app/hi/offline-iphone/">
+<link rel="alternate" hreflang="id" href="https://absplus.app/id/offline-iphone/">
+<link rel="alternate" hreflang="it" href="https://absplus.app/it/offline-iphone/">
+<link rel="alternate" hreflang="ja" href="https://absplus.app/ja/offline-iphone/">
+<link rel="alternate" hreflang="ko" href="https://absplus.app/ko/offline-iphone/">
+<link rel="alternate" hreflang="nl" href="https://absplus.app/nl/offline-iphone/">
+<link rel="alternate" hreflang="pl" href="https://absplus.app/pl/offline-iphone/">
+<link rel="alternate" hreflang="pt-BR" href="https://absplus.app/pt-br/offline-iphone/">
+<link rel="alternate" hreflang="pt-PT" href="https://absplus.app/pt-pt/offline-iphone/">
+<link rel="alternate" hreflang="ru" href="https://absplus.app/ru/offline-iphone/">
+<link rel="alternate" hreflang="sv" href="https://absplus.app/sv/offline-iphone/">
+<link rel="alternate" hreflang="th" href="https://absplus.app/th/offline-iphone/">
+<link rel="alternate" hreflang="tr" href="https://absplus.app/tr/offline-iphone/">
+<link rel="alternate" hreflang="uk" href="https://absplus.app/uk/offline-iphone/">
+<link rel="alternate" hreflang="vi" href="https://absplus.app/vi/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hans" href="https://absplus.app/zh-hans/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hant" href="https://absplus.app/zh-hant/offline-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://absplus.app/offline-iphone/">
 <meta name="theme-color" content="#F4F2FB">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>
+/* fonts served from this site */
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 400 800; font-display: optional; src: url(/fonts/bricolage-grotesque-normal-400-800.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
 <style>
@@ -81,17 +126,18 @@
   .prose h2:first-child { margin-top: 0; }
   .prose h3 { font-size: 20px; line-height: 1.3; margin: 26px 0 8px; }
   .prose p, .prose li { color: #3a335f; }
-  .prose ol, .prose ul { padding-left: 24px; }
+  .prose ol, .prose ul { padding-inline-start: 24px; }
   .prose li { margin-bottom: 10px; }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
     background: var(--tint); color: var(--ink); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere;
+    unicode-bidi: isolate;
   }
   .note { font-size: 15px; color: var(--muted); margin-top: 10px; }
 
   .table-wrap { margin: 20px 0 12px; }
   table.cards { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
-  table.cards th, table.cards td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.cards th, table.cards td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
   table.cards thead th { font-weight: 700; color: var(--ink); background: #FAF9FE; }
   table.cards tbody tr:last-child td { border-bottom: 0; }
   table.cards tr.us td { background: var(--tint); font-weight: 650; color: var(--ink); }
@@ -117,14 +163,15 @@
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards tr { background: #fff; border: 1px solid var(--rule); border-radius: 16px; margin: 0 0 12px; padding: 6px 0; }
     table.cards tr.us { background: var(--tint); border-color: #c7bcf0; }
-    table.cards td { border: 0; padding: 7px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right; }
-    table.cards td::before { content: attr(data-label); font-weight: 700; color: var(--ink); text-align: left; }
+    table.cards td { border: 0; padding: 7px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: end; }
+    table.cards td::before { content: attr(data-label); font-weight: 700; color: var(--ink); text-align: start; }
     .cta { padding: 24px 20px; }
   }
+  nav.langs{display:flex;flex-wrap:wrap;gap:4px 8px;margin:20px 0 0;padding:0}nav.langs a{display:inline-block;padding:4px 8px;min-height:32px;border-radius:6px}nav.langs a[aria-current]{font-weight:700;text-decoration:none;color:inherit}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "inLanguage": "en", "name": "How to listen to your Audiobookshelf library offline on iPhone", "description": "Download audiobooks and podcast episodes from your own Audiobookshelf server to iPhone using ABS+, with automatic offline mode and queued progress sync.", "totalTime": "PT3M", "supply": [{"@type": "HowToSupply", "name": "An Audiobookshelf server URL and account"}, {"@type": "HowToSupply", "name": "An iPhone running iOS 26.1 or newer"}], "tool": [{"@type": "HowToTool", "name": "ABS+ for Audiobookshelf (iOS App Store)"}], "step": [{"@type": "HowToStep", "name": "Install ABS+ from the App Store", "text": "Download ABS+ for Audiobookshelf (2.4 MB, free) from the iOS App Store and sign in with your Audiobookshelf server address, username and password."}, {"@type": "HowToStep", "name": "Download a book or podcast episode", "text": "Open any audiobook or podcast episode and tap the download button. ABS+ queues every audio track from your server and keeps downloaded files excluded from iCloud backups."}, {"@type": "HowToStep", "name": "Listen offline automatically", "text": "When your server cannot be reached, ABS+ switches to offline mode by itself, showing Downloaded in Library and filtering Recent, Favorites and podcast episodes to downloaded files."}, {"@type": "HowToStep", "name": "Sync listening progress when back online", "text": "Position updates save to a local outbox while offline and automatically flush to your Audiobookshelf server once the connection returns."}, {"@type": "HowToStep", "name": "Manage or remove downloads on your phone", "text": "Open Settings then Downloads to check disk space, retry paused transfers, swipe left to remove a title or tap Remove all. Removing downloads never deletes anything on your server."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Why can't I install the official Audiobookshelf iOS app?", "acceptedAnswer": {"@type": "Answer", "text": "The official Audiobookshelf iOS app is still distributed through Apple TestFlight rather than the App Store, and when we checked its TestFlight join link on December 3, 2026 it reported that the beta is full."}}, {"@type": "Question", "name": "Does ABS+ charge for offline downloads on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "No. ABS+ is free and MIT-licensed on the App Store with offline audiobook and podcast downloads included, no subscription, no in-app purchases and no ads."}}, {"@type": "Question", "name": "Will downloaded audiobooks fill up my iCloud backup?", "acceptedAnswer": {"@type": "Answer", "text": "No. ABS+ marks its downloaded media directory with isExcludedFromBackup so iOS keeps large audio files out of iCloud backups, since you can always re-download them from your server."}}, {"@type": "Question", "name": "What happens to my listening position when I listen on a flight?", "acceptedAnswer": {"@type": "Answer", "text": "ABS+ writes each position update to an atomic local snapshot and pending outbox on your iPhone. When your phone reconnects to your Audiobookshelf server, ABS+ sends the queued progress with automatic retries so the web player and other devices pick up at the same second."}}, {"@type": "Question", "name": "Do I lose my downloads if I log out of ABS+?", "acceptedAnswer": {"@type": "Answer", "text": "No. Logging out clears credentials, tokens and temporary resume archives, while keeping completed downloads on disk scoped to your server URL and account ID. To free space, remove titles under Settings → Downloads, which never touches your server."}}]}</script>
 <script defer src="https://lumen.borodutch.com/l.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to listen to your Audiobookshelf library offline on iPhone","description":"Download audiobooks and podcast episodes from your own Audiobookshelf server to iPhone using ABS+, with automatic offline mode and queued progress sync.","totalTime":"PT3M","supply":[{"@type":"HowToSupply","name":"An Audiobookshelf server URL and account"},{"@type":"HowToSupply","name":"An iPhone running iOS 26.1 or newer"}],"tool":[{"@type":"HowToTool","name":"ABS+ for Audiobookshelf (iOS App Store)"}],"step":[{"@type":"HowToStep","name":"Install ABS+ from the App Store","text":"Download ABS+ for Audiobookshelf (2.4 MB, free) from the iOS App Store and sign in with your Audiobookshelf server address, username and password."},{"@type":"HowToStep","name":"Download a book or podcast episode","text":"Open any audiobook or podcast episode and tap the download button. ABS+ queues every audio track from your server and keeps downloaded files excluded from iCloud backups."},{"@type":"HowToStep","name":"Listen offline automatically","text":"When your server cannot be reached, ABS+ switches to offline mode by itself, showing Downloaded in Library and filtering Recent, Favorites and podcast episodes to downloaded files."},{"@type":"HowToStep","name":"Sync listening progress when back online","text":"Position updates save to a local outbox while offline and automatically flush to your Audiobookshelf server once the connection returns."},{"@type":"HowToStep","name":"Manage or remove downloads on your phone","text":"Open Settings then Downloads to check disk space, retry paused transfers, swipe left to remove a title or tap Remove all. Removing downloads never deletes anything on your server."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can't I install the official Audiobookshelf iOS app?","acceptedAnswer":{"@type":"Answer","text":"The official Audiobookshelf iOS app is still distributed through Apple TestFlight rather than the App Store, and when we checked its TestFlight join link on December 3, 2026 it reported that the beta is full."}},{"@type":"Question","name":"Does ABS+ charge for offline downloads on iPhone?","acceptedAnswer":{"@type":"Answer","text":"No. ABS+ is free and MIT-licensed on the App Store with offline audiobook and podcast downloads included, no subscription, no in-app purchases and no ads."}},{"@type":"Question","name":"Will downloaded audiobooks fill up my iCloud backup?","acceptedAnswer":{"@type":"Answer","text":"No. ABS+ marks its downloaded media directory with isExcludedFromBackup so iOS keeps large audio files out of iCloud backups, since you can always re-download them from your server."}},{"@type":"Question","name":"What happens to my listening position when I listen on a flight?","acceptedAnswer":{"@type":"Answer","text":"ABS+ writes each position update to an atomic local snapshot and pending outbox on your iPhone. When your phone reconnects to your Audiobookshelf server, ABS+ sends the queued progress with automatic retries so the web player and other devices pick up at the same second."}},{"@type":"Question","name":"Do I lose my downloads if I log out of ABS+?","acceptedAnswer":{"@type":"Answer","text":"No. Logging out clears credentials, tokens and temporary resume archives, while keeping completed downloads on disk scoped to your server URL and account ID. To free space, remove titles under Settings and Downloads, which never touches your server."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -244,6 +291,8 @@
       <a href="https://github.com/backmeupplz/absplus">Source on GitHub</a>
       <a href="mailto:absplus@borodutch.com">absplus@borodutch.com</a>
     </div>
+    <nav class="langs" aria-label="Language"><a href="/offline-iphone/" hreflang="en" lang="en" aria-current="page">English</a> <a href="/ar/offline-iphone/" hreflang="ar" lang="ar">العربية</a> <a href="/de/offline-iphone/" hreflang="de" lang="de">Deutsch</a> <a href="/es/offline-iphone/" hreflang="es" lang="es">Español</a> <a href="/fr/offline-iphone/" hreflang="fr" lang="fr">Français</a> <a href="/hi/offline-iphone/" hreflang="hi" lang="hi">हिन्दी</a> <a href="/id/offline-iphone/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/it/offline-iphone/" hreflang="it" lang="it">Italiano</a> <a href="/ja/offline-iphone/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/offline-iphone/" hreflang="ko" lang="ko">한국어</a> <a href="/nl/offline-iphone/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/offline-iphone/" hreflang="pl" lang="pl">Polski</a> <a href="/pt-br/offline-iphone/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/pt-pt/offline-iphone/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/ru/offline-iphone/" hreflang="ru" lang="ru">Русский</a> <a href="/sv/offline-iphone/" hreflang="sv" lang="sv">Svenska</a> <a href="/th/offline-iphone/" hreflang="th" lang="th">ไทย</a> <a href="/tr/offline-iphone/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/offline-iphone/" hreflang="uk" lang="uk">Українська</a> <a href="/vi/offline-iphone/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="/zh-hans/offline-iphone/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/offline-iphone/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+
     <p>ABS+ is an independent app, not affiliated with or endorsed by the Audiobookshelf project.</p>
   </footer>
 </div>

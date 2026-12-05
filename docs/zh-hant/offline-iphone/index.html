@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在 iPhone 離線收聽 Audiobookshelf 媒體庫 | ABS+</title>
+<meta name="description" content="教你用 ABS+ 在 iPhone 免費下載並離線播放 Audiobookshelf 媒體庫（2.4 MB、無付費牆），2026 年 12 月 3 日對照 v1.3.0 原始碼驗證。">
+<meta property="og:title" content="在 iPhone 離線收聽 Audiobookshelf 媒體庫 | ABS+">
+<meta property="og:description" content="用 ABS+ 免費把 Audiobookshelf 伺服器上的有聲書與 Podcast 單集下載到 iPhone，自動切換離線模式並透過本機寄件匣同步進度。">
+<meta property="og:image" content="https://absplus.app/og/zh-hant/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://absplus.app/zh-hant/offline-iphone/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="ABS+">
+<meta property="og:image:alt" content="ABS+：適用於 Android 與 iPhone 的 Audiobookshelf 有聲書與 Podcast 播放器，快速又簡潔。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在 iPhone 離線收聽 Audiobookshelf 媒體庫 | ABS+">
+<meta name="twitter:description" content="用 ABS+ 免費把 Audiobookshelf 伺服器上的有聲書與 Podcast 單集下載到 iPhone，自動切換離線模式並透過本機寄件匣同步進度。">
+<meta name="twitter:image" content="https://absplus.app/og/zh-hant/home.jpg">
+<meta name="twitter:image:alt" content="ABS+：適用於 Android 與 iPhone 的 Audiobookshelf 有聲書與 Podcast 播放器，快速又簡潔。">
+<link rel="canonical" href="https://absplus.app/zh-hant/offline-iphone/">
+<link rel="alternate" hreflang="en" href="https://absplus.app/offline-iphone/">
+<link rel="alternate" hreflang="ar" href="https://absplus.app/ar/offline-iphone/">
+<link rel="alternate" hreflang="de" href="https://absplus.app/de/offline-iphone/">
+<link rel="alternate" hreflang="es" href="https://absplus.app/es/offline-iphone/">
+<link rel="alternate" hreflang="fr" href="https://absplus.app/fr/offline-iphone/">
+<link rel="alternate" hreflang="hi" href="https://absplus.app/hi/offline-iphone/">
+<link rel="alternate" hreflang="id" href="https://absplus.app/id/offline-iphone/">
+<link rel="alternate" hreflang="it" href="https://absplus.app/it/offline-iphone/">
+<link rel="alternate" hreflang="ja" href="https://absplus.app/ja/offline-iphone/">
+<link rel="alternate" hreflang="ko" href="https://absplus.app/ko/offline-iphone/">
+<link rel="alternate" hreflang="nl" href="https://absplus.app/nl/offline-iphone/">
+<link rel="alternate" hreflang="pl" href="https://absplus.app/pl/offline-iphone/">
+<link rel="alternate" hreflang="pt-BR" href="https://absplus.app/pt-br/offline-iphone/">
+<link rel="alternate" hreflang="pt-PT" href="https://absplus.app/pt-pt/offline-iphone/">
+<link rel="alternate" hreflang="ru" href="https://absplus.app/ru/offline-iphone/">
+<link rel="alternate" hreflang="sv" href="https://absplus.app/sv/offline-iphone/">
+<link rel="alternate" hreflang="th" href="https://absplus.app/th/offline-iphone/">
+<link rel="alternate" hreflang="tr" href="https://absplus.app/tr/offline-iphone/">
+<link rel="alternate" hreflang="uk" href="https://absplus.app/uk/offline-iphone/">
+<link rel="alternate" hreflang="vi" href="https://absplus.app/vi/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hans" href="https://absplus.app/zh-hans/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hant" href="https://absplus.app/zh-hant/offline-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://absplus.app/offline-iphone/">
+<meta name="theme-color" content="#F4F2FB">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+  :root {
+    --paper: #F4F2FB;
+    --ink: #1B1446;
+    --indigo: #4B35C9;
+    --amber: #FFC94D;
+    --muted: #5E577E;
+    --rule: #DDD8F0;
+    --tint: #EAE5FA;
+    --body: system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 18px; line-height: 1.6;
+    font-optical-sizing: auto; font-variation-settings: "opsz" 14;
+  }
+  a { color: var(--indigo); text-underline-offset: 3px; }
+  a:focus-visible, .store:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.02em; font-variation-settings: "opsz" 48; }
+  .wordmark span { color: var(--indigo); }
+  .top nav { display: flex; gap: 24px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: 16px; padding: 8px 0; }
+  .top nav a:hover { color: var(--ink); }
+
+  main.guide { padding: 8px 0 0; max-width: 46em; }
+  h1 {
+    font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -.035em; font-weight: 800;
+    font-variation-settings: "opsz" 96; margin: 0 0 20px; text-wrap: balance;
+  }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--muted); margin: 0 0 20px; }
+  .tested { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 44px; }
+  .store {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 18px; padding: 14px 24px 14px 20px; border-radius: 14px; min-height: 48px;
+  }
+  .store svg { width: 22px; height: 22px; flex: none; fill: var(--amber); }
+  .store:hover { background: #2a2068; }
+
+  .prose { padding: 40px 0 24px; border-top: 1px solid var(--rule); }
+  .prose h2 {
+    font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.02em; font-weight: 750;
+    font-variation-settings: "opsz" 72; margin: 40px 0 14px;
+  }
+  .prose h2:first-child { margin-top: 0; }
+  .prose h3 { font-size: 20px; line-height: 1.3; margin: 26px 0 8px; }
+  .prose p, .prose li { color: #3a335f; }
+  .prose ol, .prose ul { padding-inline-start: 24px; }
+  .prose li { margin-bottom: 10px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+    background: var(--tint); color: var(--ink); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+  }
+  .note { font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+  .table-wrap { margin: 20px 0 12px; }
+  table.cards { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+  table.cards th, table.cards td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.cards thead th { font-weight: 700; color: var(--ink); background: #FAF9FE; }
+  table.cards tbody tr:last-child td { border-bottom: 0; }
+  table.cards tr.us td { background: var(--tint); font-weight: 650; color: var(--ink); }
+
+  .cta { background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; margin: 40px 0 56px; }
+  .cta h2 { color: #fff; font-size: 26px; margin: 0 0 12px; }
+  .cta p { color: #d9d4f5; margin: 0 0 20px; }
+  .cta a:not(.store) { color: #fff; }
+  .cta .store { background: #fff; color: var(--ink); }
+  .cta .store:hover { background: var(--amber); }
+
+  footer { border-top: 1px solid var(--rule); padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 14px; }
+  footer .links a { padding: 4px 0; }
+  footer p { margin: 0; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    .lead { font-size: 18px; }
+    .top nav { gap: 16px; }
+    table.cards { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+    table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards tr { background: #fff; border: 1px solid var(--rule); border-radius: 16px; margin: 0 0 12px; padding: 6px 0; }
+    table.cards tr.us { background: var(--tint); border-color: #c7bcf0; }
+    table.cards td { border: 0; padding: 7px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: end; }
+    table.cards td::before { content: attr(data-label); font-weight: 700; color: var(--ink); text-align: start; }
+    .cta { padding: 24px 20px; }
+  }
+  nav.langs{display:flex;flex-wrap:wrap;gap:4px 8px;margin:20px 0 0;padding:0}nav.langs a{display:inline-block;padding:4px 8px;min-height:32px;border-radius:6px}nav.langs a[aria-current]{font-weight:700;text-decoration:none;color:inherit}h1,h2,p,li{overflow-wrap:break-word;hyphens:auto}h1,h2,.privacy p.big{letter-spacing:0}h1{line-height:1.3}h2{line-height:1.35}h1{max-width:12em}h2,.privacy p.big{max-width:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "inLanguage": "zh-Hant", "name": "如何在 iPhone 上離線收聽你的 Audiobookshelf 媒體庫", "description": "透過 ABS+ 將你自架 Audiobookshelf 伺服器上的有聲書與 Podcast 單集下載到 iPhone，享有自動離線模式與佇列進度同步。", "totalTime": "PT3M", "supply": [{"@type": "HowToSupply", "name": "一組 Audiobookshelf 伺服器網址與帳號"}, {"@type": "HowToSupply", "name": "執行 iOS 26.1 以上版本的 iPhone"}], "tool": [{"@type": "HowToTool", "name": "ABS+ Audiobookshelf 播放器（iOS App Store）"}], "step": [{"@type": "HowToStep", "name": "從 App Store 安裝 ABS+", "text": "到 iOS App Store 下載 ABS+ Audiobookshelf 播放器（2.4 MB、免費），接著以你的 Audiobookshelf 伺服器網址、使用者名稱和密碼登入。"}, {"@type": "HowToStep", "name": "下載書籍或 Podcast 單集", "text": "開啟任何一本有聲書或 Podcast 單集並點一下下載按鈕。ABS+ 會將伺服器上的每條音軌加入佇列，並將已下載檔案排除在 iCloud 備份之外。"}, {"@type": "HowToStep", "name": "自動切換離線收聽", "text": "連不上伺服器時，ABS+ 會自動切進離線模式，在媒體庫顯示「已下載」，並將最近播放、收藏與 Podcast 單集篩選為已下載檔案。"}, {"@type": "HowToStep", "name": "恢復連線後同步收聽進度", "text": "離線期間的位置更新會存入本機寄件匣，只要網路恢復，就會自動上傳到你的 Audiobookshelf 伺服器。"}, {"@type": "HowToStep", "name": "管理或移除手機上的下載項目", "text": "打開「設定」再進入「下載項目」，即可查看磁碟空間、重試暫停的傳輸、向左滑動移除單一作品或點一下「全部移除」。移除下載項目絕不會刪除伺服器上的任何內容。"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant", "mainEntity": [{"@type": "Question", "name": "為什麼我沒辦法安裝官方的 Audiobookshelf iOS App？", "acceptedAnswer": {"@type": "Answer", "text": "官方的 Audiobookshelf iOS App 目前仍透過 Apple TestFlight 測試管道發布，尚未正式上架 App Store；我們於 2026 年 12 月 3 日查看官方 TestFlight 加入連結時，頁面顯示測試名額已滿。"}}, {"@type": "Question", "name": "ABS+ 在 iPhone 上離線下載要收費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不用。ABS+ 在 App Store 免費提供並採用 MIT 授權開源，有聲書與 Podcast 的離線下載全都包含在內，沒有訂閱方案、沒有 App 內購買，也沒有廣告。"}}, {"@type": "Question", "name": "下載下來的有聲書會佔滿我的 iCloud 備份嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。ABS+ 替已下載媒體目錄加上了 isExcludedFromBackup 標記，讓 iOS 把體積龐大的音訊檔排除在 iCloud 備份外，因為這些檔案隨時都能從你自己的伺服器重新下載。"}}, {"@type": "Question", "name": "搭飛機時離線收聽，我的播放進度會怎樣？", "acceptedAnswer": {"@type": "Answer", "text": "ABS+ 會把每次位置更新存進 iPhone 上的本機原子快照與待傳寄件匣。等手機重新連上你的 Audiobookshelf 伺服器時，ABS+ 會自動重試並送出排隊中的進度，讓網頁播放器與其他裝置精準接在同一個秒數。"}}, {"@type": "Question", "name": "登出 ABS+ 會讓已下載的檔案不見嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。登出只會清掉登入資料、權杖和暫存續傳檔，已完成的下載仍會依伺服器網址與帳號 ID 留在磁碟上。想釋出空間時，到設定 → 下載項目移除即可，完全不會影響伺服器上的資料。"}}]}</script>
+<script defer src="https://lumen.borodutch.com/l.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/zh-hant/" aria-label="ABS+ 首頁">
+      <img src="/img/icon-80.webp" alt="" width="40" height="40">
+      <span class="wordmark" dir="ltr">ABS<span>+</span></span>
+    </a>
+    <nav><a href="/zh-hant/tools/listening-time/">計算器</a><a href="https://github.com/backmeupplz/absplus">GitHub</a><a href="/privacy/">隱私權</a></nav>
+  </header>
+
+  <main class="guide">
+    <h1>在 iPhone 上離線收聽你的 Audiobookshelf 媒體庫</h1>
+    <p class="lead">不用等 TestFlight 釋出名額，也不用另外付費訂閱，只要到 <a href="https://apps.apple.com/app/id6818353284">App Store 安裝 ABS+</a>（免費、2.4 MB，需 iOS 26.1 以上版本），登入你的 Audiobookshelf 伺服器，再對任何一本書或 Podcast 單集點一下下載，就能在 iPhone 上離線收聽。一旦斷線，ABS+ 會自己切進離線模式，把已下載的音訊檔案接成一條連續時間軸播放，同時將收聽進度暫存到本機寄件匣，等重新連上伺服器再自動送出。</p>
+    <p class="tested">2026 年 12 月 3 日對照 ABS+ 1.3.0 原始碼（<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> iOS Swift 程式碼：<code>Abs.swift</code>、<code>DownloadRetry.swift</code>、<code>Progress.swift</code>、<code>Screens.swift</code> 與 <code>RETAINED_DOWNLOADS.md</code>）、Apple 即時 App Store Lookup API 及 Audiobookshelf 官方 TestFlight 加入頁面完成核對。本次驗證是直接檢查線上的原始碼與商店端點，未在實體 iPhone 上操作測試。</p>
+
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id6818353284">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
+        前往 App Store 取得 ABS+
+      </a>
+    </div>
+
+    <article class="prose">
+      <h2>iPhone 離線收聽 Audiobookshelf 用戶端比較</h2>
+      <p>官方 Audiobookshelf iOS App 目前仍然透過 TestFlight 發布，我們在 2026 年 12 月 3 日開啟<a href="https://testflight.apple.com/join/wiic7QIW">官方 TestFlight 頁面</a>時，畫面上顯示的是「This beta is full.」（測試名額已滿）。同一天透過 Apple App Store API 查到的所有原生用戶端當中，只有 ABS+ 免費內建離線下載，不需要訂閱也不用額外花錢解鎖。</p>
+
+      <div class="table-wrap">
+        <table class="cards">
+          <thead>
+            <tr>
+              <th>App</th>
+              <th>離線下載</th>
+              <th>檔案大小</th>
+              <th>最低 iOS 需求</th>
+              <th>開放原始碼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="us">
+              <td data-label="App">ABS+ (v1.3.0)</td>
+              <td data-label="離線下載">免費</td>
+              <td data-label="檔案大小">2.4 MB</td>
+              <td data-label="最低 iOS 需求">iOS 26.1</td>
+              <td data-label="開放原始碼">是（MIT）</td>
+            </tr>
+            <tr>
+              <td data-label="App">plappa (v1.6.4)</td>
+              <td data-label="離線下載">付費解鎖</td>
+              <td data-label="檔案大小">49.0 MB</td>
+              <td data-label="最低 iOS 需求">iOS 16.0</td>
+              <td data-label="開放原始碼">否</td>
+            </tr>
+            <tr>
+              <td data-label="App">ShelfPlayer (v3.3.1)</td>
+              <td data-label="離線下載">訂閱制</td>
+              <td data-label="檔案大小">65.1 MB</td>
+              <td data-label="最低 iOS 需求">iOS 26.0</td>
+              <td data-label="開放原始碼">否</td>
+            </tr>
+            <tr>
+              <td data-label="App">官方 ABS iOS 版</td>
+              <td data-label="離線下載">測試名額已滿</td>
+              <td data-label="檔案大小">TestFlight</td>
+              <td data-label="最低 iOS 需求">TestFlight</td>
+              <td data-label="開放原始碼">是（GPL-3.0）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">表格中的版本號、下載大小與最低 iOS 需求，皆於 2026 年 12 月 3 日擷取自 Apple 美國區 iTunes Lookup API（ABS+ id 6818353284、plappa id 6475201956、ShelfPlayer id 6475221163）。plappa 在 App Store 頁面註明離線下載需單次購買或自動續訂方案；ShelfPlayer 則將離線收聽歸在付費訂閱內。安裝前請先確認系統版本：ABS+ 需要 iOS 26.1 以上，plappa 則可相容至 iOS 16.0。</p>
+
+      <h2>一步步教你用 ABS+ 在 iPhone 下載並離線收聽</h2>
+      <ol>
+        <li><strong>安裝 ABS+ 並登入你的伺服器。</strong>從 App Store 下載 <a href="https://apps.apple.com/app/id6818353284">ABS+ Audiobookshelf 播放器</a>（2026 年 10 月 11 日上架；v1.3.0 另外加入了原生的 iPad 側邊欄與分割畫面版面）。填入你的 Audiobookshelf 伺服器網址、使用者名稱和密碼。ABS+ 只會跟你的伺服器連線，將登入權杖存在 iOS Keychain 裡，絕不留存你的密碼。</li>
+        <li><strong>下載整本有聲書，或單獨下載一集 Podcast。</strong>開啟任一本書或 Podcast 單集，點一下「播放」旁邊的下載按鈕。ABS+ 會從伺服器的 <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> 端點逐一抓取音軌，把下載佇列寫進永久儲存空間，就算重開 App 也能接著跑完未完成的佇列，並將多個音訊檔案組成一條不中斷的播放時間軸。</li>
+        <li><strong>傳輸中斷會自動續傳。</strong>如果下載到一半 Wi-Fi 斷掉，ABS+ 會把續傳資料存到 <code>Application Support/resume</code>，拉長間隔自動重試最多五次，必要時也會重新整理工作階段權杖。萬一傳輸還是失敗（例如遇到 TLS 憑證問題、HTTP 錯誤或登入過期），ABS+ 會暫停並列出確切原因，在<strong>設定 &rarr; 下載項目</strong>中該作品旁邊顯示<strong>重試</strong>按鈕。</li>
+        <li><strong>沒有網路時自動繼續播放。</strong>你不必在 App 裡手動切換飛航模式。只要 ABS+ 連線伺服器時碰上網路錯誤，就會立刻切換成離線模式：媒體庫畫面的標題會改為<strong>已下載</strong>，最近播放與收藏只顯示已下載的作品，Podcast 頁面也只留下已下載的單集。</li>
+        <li><strong>恢復連線後自動把進度同步回伺服器。</strong>離線收聽期間，每次播放位置異動都會以原子寫入的方式存進本機進度檔與待傳寄件匣（<code>ProgressDisk</code>，位於 <code>Progress.swift</code>）。只要 iPhone 重新連上你的 Audiobookshelf 伺服器，ABS+ 就會以指數退避機制（重試間隔最長 300 秒）送出寄件匣內的所有紀錄，更新網頁播放器與登入同一伺服器的其他裝置。如果你把這本書的進度共享給已連結的帳號，排隊中的進度更新也會一併同步給對方。</li>
+        <li><strong>查看容量或放心移除下載檔案。</strong>打開<strong>設定 &rarr; 下載項目</strong>，就能查看 iPhone 上總共有多少個項目、佔用了多少 MB。想刪單一作品時向左滑動點一下<strong>移除</strong>，或直接點<strong>全部移除</strong>一次清光。移除下載只會刪掉手機上的本機副本，絕不會動到 Audiobookshelf 伺服器上的任何檔案。</li>
+      </ol>
+
+      <h2>ABS+ 如何保護你的 iCloud 空間與多伺服器下載內容</h2>
+      <p>iOS 程式碼裡有兩個設計細節，能幫你避開離線聽書最常遇到的麻煩。第一，ABS+ 對已下載媒體資料夾設了 <code>isExcludedFromBackup = true</code>（見 <code>Abs.swift</code>），就算出遠門前先下載十 GB 的有聲書，也完全不會塞爆你的 iCloud 備份配額。</p>
+      <p>第二，已完成的下載檔案在磁碟上是依照「伺服器網址＋不可變的 Audiobookshelf 使用者 ID」的 SHA-256 雜湊值分開存放（詳見 <code>RETAINED_DOWNLOADS.md</code>）。就算你登出 ABS+，App 只會清掉登入憑證、工作階段快取與暫存續傳檔，不會刪掉你已經載好的內容（「要登出嗎？已下載的內容會保留。」）。下次重新登入同一台伺服器與同一個帳號時，這些保留檔案會馬上接回，不用重載一遍。</p>
+
+      <h2>常見問題</h2>
+      <h3>為什麼我沒辦法安裝官方的 Audiobookshelf iOS App？</h3>
+      <p>官方的 Audiobookshelf iOS App 目前仍透過 Apple TestFlight 測試管道發布，尚未正式上架 App Store；我們於 2026 年 12 月 3 日查看官方 TestFlight 加入連結時，頁面顯示測試名額已滿。</p>
+
+      <h3>ABS+ 在 iPhone 上離線下載要收費嗎？</h3>
+      <p>不用。ABS+ 在 App Store 免費提供並採用 MIT 授權開源，有聲書與 Podcast 的離線下載全都包含在內，沒有訂閱方案、沒有 App 內購買，也沒有廣告。</p>
+
+      <h3>下載下來的有聲書會佔滿我的 iCloud 備份嗎？</h3>
+      <p>不會。ABS+ 替已下載媒體目錄加上了 <code>isExcludedFromBackup</code> 標記，讓 iOS 把體積龐大的音訊檔排除在 iCloud 備份外，因為這些檔案隨時都能從你自己的伺服器重新下載。</p>
+
+      <h3>搭飛機時離線收聽，我的播放進度會怎樣？</h3>
+      <p>ABS+ 會把每次位置更新存進 iPhone 上的本機原子快照與待傳寄件匣。等手機重新連上你的 Audiobookshelf 伺服器時，ABS+ 會自動重試並送出排隊中的進度，讓網頁播放器與其他裝置精準接在同一個秒數。</p>
+
+      <h3>登出 ABS+ 會讓已下載的檔案不見嗎？</h3>
+      <p>不會。登出只會清掉登入資料、權杖和暫存續傳檔，已完成的下載仍會依伺服器網址與帳號 ID 留在磁碟上。想釋出空間時，到<strong>設定 &rarr; 下載項目</strong>移除即可，完全不會影響伺服器上的資料。</p>
+    </article>
+
+    <section class="cta">
+      <h2>把你的 Audiobookshelf 媒體庫帶到任何地方</h2>
+      <p>ABS+ 是一款只有 2.4 MB 的原生 iPhone 與 iPad App，專為你自架的 Audiobookshelf 伺服器打造，內建免費離線下載、自動進度同步，而且零追蹤。準備搭飛機嗎？可以先用我們的<a href="/zh-hant/tools/listening-time/">有聲書倍速與收聽時間計算器</a>算算這本書要聽多久。</p>
+      <a class="store" href="https://apps.apple.com/app/id6818353284">在 App Store 下載 ABS+</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a href="/zh-hant/">ABS+ 首頁</a>
+      <a href="/zh-hant/tools/listening-time/">有聲書時間計算器</a>
+      <a href="/privacy/">隱私權政策</a>
+      <a href="https://blog.absplus.app/">部落格（英文）</a>
+      <a href="https://github.com/backmeupplz/absplus">GitHub 上的原始碼</a>
+      <a href="mailto:absplus@borodutch.com">absplus@borodutch.com</a>
+    </div>
+    <nav class="langs" aria-label="語言"><a href="/offline-iphone/" hreflang="en" lang="en">English</a> <a href="/ar/offline-iphone/" hreflang="ar" lang="ar">العربية</a> <a href="/de/offline-iphone/" hreflang="de" lang="de">Deutsch</a> <a href="/es/offline-iphone/" hreflang="es" lang="es">Español</a> <a href="/fr/offline-iphone/" hreflang="fr" lang="fr">Français</a> <a href="/hi/offline-iphone/" hreflang="hi" lang="hi">हिन्दी</a> <a href="/id/offline-iphone/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/it/offline-iphone/" hreflang="it" lang="it">Italiano</a> <a href="/ja/offline-iphone/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/offline-iphone/" hreflang="ko" lang="ko">한국어</a> <a href="/nl/offline-iphone/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/offline-iphone/" hreflang="pl" lang="pl">Polski</a> <a href="/pt-br/offline-iphone/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/pt-pt/offline-iphone/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/ru/offline-iphone/" hreflang="ru" lang="ru">Русский</a> <a href="/sv/offline-iphone/" hreflang="sv" lang="sv">Svenska</a> <a href="/th/offline-iphone/" hreflang="th" lang="th">ไทย</a> <a href="/tr/offline-iphone/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/offline-iphone/" hreflang="uk" lang="uk">Українська</a> <a href="/vi/offline-iphone/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="/zh-hans/offline-iphone/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/offline-iphone/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></nav>
+
+    <p>ABS+ 是一款獨立的 App，與 Audiobookshelf 專案沒有隸屬關係，也未獲其背書。</p>
+  </footer>
+</div>
+</body>
+</html>

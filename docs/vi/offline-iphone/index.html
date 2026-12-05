@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghe Audiobookshelf ngoại tuyến trên iPhone | ABS+</title>
+<meta name="description" content="Cách tải và nghe thư viện Audiobookshelf ngoại tuyến trên iPhone bằng ABS+ (miễn phí, 2,4 MB, không khóa tính năng), đối chiếu mã nguồn v1.3.0 ngày 03/12/2026.">
+<meta property="og:title" content="Nghe Audiobookshelf ngoại tuyến trên iPhone | ABS+">
+<meta property="og:description" content="Tải sách nói và tập podcast từ máy chủ Audiobookshelf về iPhone miễn phí bằng ABS+, tự động chuyển ngoại tuyến và đồng bộ tiến độ qua hộp thư đi.">
+<meta property="og:image" content="https://absplus.app/og/vi/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://absplus.app/vi/offline-iphone/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:site_name" content="ABS+">
+<meta property="og:image:alt" content="ABS+: trình phát sách nói và podcast nhanh, tối giản cho Audiobookshelf, trên Android và iPhone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nghe Audiobookshelf ngoại tuyến trên iPhone | ABS+">
+<meta name="twitter:description" content="Tải sách nói và tập podcast từ máy chủ Audiobookshelf về iPhone miễn phí bằng ABS+, tự động chuyển ngoại tuyến và đồng bộ tiến độ qua hộp thư đi.">
+<meta name="twitter:image" content="https://absplus.app/og/vi/home.jpg">
+<meta name="twitter:image:alt" content="ABS+: trình phát sách nói và podcast nhanh, tối giản cho Audiobookshelf, trên Android và iPhone.">
+<link rel="canonical" href="https://absplus.app/vi/offline-iphone/">
+<link rel="alternate" hreflang="en" href="https://absplus.app/offline-iphone/">
+<link rel="alternate" hreflang="ar" href="https://absplus.app/ar/offline-iphone/">
+<link rel="alternate" hreflang="de" href="https://absplus.app/de/offline-iphone/">
+<link rel="alternate" hreflang="es" href="https://absplus.app/es/offline-iphone/">
+<link rel="alternate" hreflang="fr" href="https://absplus.app/fr/offline-iphone/">
+<link rel="alternate" hreflang="hi" href="https://absplus.app/hi/offline-iphone/">
+<link rel="alternate" hreflang="id" href="https://absplus.app/id/offline-iphone/">
+<link rel="alternate" hreflang="it" href="https://absplus.app/it/offline-iphone/">
+<link rel="alternate" hreflang="ja" href="https://absplus.app/ja/offline-iphone/">
+<link rel="alternate" hreflang="ko" href="https://absplus.app/ko/offline-iphone/">
+<link rel="alternate" hreflang="nl" href="https://absplus.app/nl/offline-iphone/">
+<link rel="alternate" hreflang="pl" href="https://absplus.app/pl/offline-iphone/">
+<link rel="alternate" hreflang="pt-BR" href="https://absplus.app/pt-br/offline-iphone/">
+<link rel="alternate" hreflang="pt-PT" href="https://absplus.app/pt-pt/offline-iphone/">
+<link rel="alternate" hreflang="ru" href="https://absplus.app/ru/offline-iphone/">
+<link rel="alternate" hreflang="sv" href="https://absplus.app/sv/offline-iphone/">
+<link rel="alternate" hreflang="th" href="https://absplus.app/th/offline-iphone/">
+<link rel="alternate" hreflang="tr" href="https://absplus.app/tr/offline-iphone/">
+<link rel="alternate" hreflang="uk" href="https://absplus.app/uk/offline-iphone/">
+<link rel="alternate" hreflang="vi" href="https://absplus.app/vi/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hans" href="https://absplus.app/zh-hans/offline-iphone/">
+<link rel="alternate" hreflang="zh-Hant" href="https://absplus.app/zh-hant/offline-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://absplus.app/offline-iphone/">
+<meta name="theme-color" content="#F4F2FB">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+  :root {
+    --paper: #F4F2FB;
+    --ink: #1B1446;
+    --indigo: #4B35C9;
+    --amber: #FFC94D;
+    --muted: #5E577E;
+    --rule: #DDD8F0;
+    --tint: #EAE5FA;
+    --body: system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 18px; line-height: 1.6;
+    font-optical-sizing: auto; font-variation-settings: "opsz" 14;
+  }
+  a { color: var(--indigo); text-underline-offset: 3px; }
+  a:focus-visible, .store:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.02em; font-variation-settings: "opsz" 48; }
+  .wordmark span { color: var(--indigo); }
+  .top nav { display: flex; gap: 24px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: 16px; padding: 8px 0; }
+  .top nav a:hover { color: var(--ink); }
+
+  main.guide { padding: 8px 0 0; max-width: 46em; }
+  h1 {
+    font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -.035em; font-weight: 800;
+    font-variation-settings: "opsz" 96; margin: 0 0 20px; text-wrap: balance;
+  }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--muted); margin: 0 0 20px; }
+  .tested { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 44px; }
+  .store {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 18px; padding: 14px 24px 14px 20px; border-radius: 14px; min-height: 48px;
+  }
+  .store svg { width: 22px; height: 22px; flex: none; fill: var(--amber); }
+  .store:hover { background: #2a2068; }
+
+  .prose { padding: 40px 0 24px; border-top: 1px solid var(--rule); }
+  .prose h2 {
+    font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.02em; font-weight: 750;
+    font-variation-settings: "opsz" 72; margin: 40px 0 14px;
+  }
+  .prose h2:first-child { margin-top: 0; }
+  .prose h3 { font-size: 20px; line-height: 1.3; margin: 26px 0 8px; }
+  .prose p, .prose li { color: #3a335f; }
+  .prose ol, .prose ul { padding-inline-start: 24px; }
+  .prose li { margin-bottom: 10px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+    background: var(--tint); color: var(--ink); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+  }
+  .note { font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+  .table-wrap { margin: 20px 0 12px; }
+  table.cards { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+  table.cards th, table.cards td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.cards thead th { font-weight: 700; color: var(--ink); background: #FAF9FE; }
+  table.cards tbody tr:last-child td { border-bottom: 0; }
+  table.cards tr.us td { background: var(--tint); font-weight: 650; color: var(--ink); }
+
+  .cta { background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; margin: 40px 0 56px; }
+  .cta h2 { color: #fff; font-size: 26px; margin: 0 0 12px; }
+  .cta p { color: #d9d4f5; margin: 0 0 20px; }
+  .cta a:not(.store) { color: #fff; }
+  .cta .store { background: #fff; color: var(--ink); }
+  .cta .store:hover { background: var(--amber); }
+
+  footer { border-top: 1px solid var(--rule); padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 14px; }
+  footer .links a { padding: 4px 0; }
+  footer p { margin: 0; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    .lead { font-size: 18px; }
+    .top nav { gap: 16px; }
+    table.cards { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+    table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards tr { background: #fff; border: 1px solid var(--rule); border-radius: 16px; margin: 0 0 12px; padding: 6px 0; }
+    table.cards tr.us { background: var(--tint); border-color: #c7bcf0; }
+    table.cards td { border: 0; padding: 7px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: end; }
+    table.cards td::before { content: attr(data-label); font-weight: 700; color: var(--ink); text-align: start; }
+    .cta { padding: 24px 20px; }
+  }
+  nav.langs{display:flex;flex-wrap:wrap;gap:4px 8px;margin:20px 0 0;padding:0}nav.langs a{display:inline-block;padding:4px 8px;min-height:32px;border-radius:6px}nav.langs a[aria-current]{font-weight:700;text-decoration:none;color:inherit}h1,h2,p,li{overflow-wrap:break-word;hyphens:auto}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "inLanguage": "vi", "name": "Cách nghe thư viện Audiobookshelf ngoại tuyến trên iPhone", "description": "Tải sách nói và tập podcast từ máy chủ Audiobookshelf của riêng bạn về iPhone bằng ABS+, có chế độ ngoại tuyến tự động và đồng bộ tiến độ theo hàng đợi.", "totalTime": "PT3M", "supply": [{"@type": "HowToSupply", "name": "URL máy chủ Audiobookshelf và tài khoản"}, {"@type": "HowToSupply", "name": "iPhone chạy iOS 26.1 trở lên"}], "tool": [{"@type": "HowToTool", "name": "ABS+ cho Audiobookshelf (iOS App Store)"}], "step": [{"@type": "HowToStep", "name": "Cài đặt ABS+ từ App Store", "text": "Tải xuống ABS+ cho Audiobookshelf (2,4 MB, miễn phí) từ iOS App Store và đăng nhập bằng địa chỉ máy chủ Audiobookshelf, tên người dùng và mật khẩu của bạn."}, {"@type": "HowToStep", "name": "Tải xuống một cuốn sách hoặc tập podcast", "text": "Mở bất kỳ cuốn sách nói hoặc tập podcast nào và chạm nút tải xuống. ABS+ đưa từng tệp âm thanh từ máy chủ vào hàng đợi và giữ các tệp đã tải tách khỏi bản sao lưu iCloud."}, {"@type": "HowToStep", "name": "Tự động nghe ngoại tuyến", "text": "Khi không kết nối được với máy chủ, ABS+ tự chuyển sang chế độ ngoại tuyến, hiển thị Đã tải xuống trong Thư viện và lọc Đã phát gần đây, Yêu thích cùng các tập podcast chỉ còn tệp đã tải."}, {"@type": "HowToStep", "name": "Đồng bộ tiến độ nghe khi có mạng trở lại", "text": "Các cập nhật vị trí được lưu vào hộp thư đi cục bộ khi ngoại tuyến và tự động đẩy lên máy chủ Audiobookshelf ngay khi kết nối trở lại."}, {"@type": "HowToStep", "name": "Quản lý hoặc xóa bản tải xuống trên điện thoại", "text": "Mở Cài đặt rồi vào Tải xuống để kiểm tra dung lượng đĩa, thử lại các lượt tải tạm dừng, vuốt sang trái để xóa một tựa hoặc chạm Xóa tất cả. Xóa bản tải xuống không bao giờ xóa gì trên máy chủ."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Vì sao tôi không cài được ứng dụng Audiobookshelf chính thức trên iOS?", "acceptedAnswer": {"@type": "Answer", "text": "Ứng dụng Audiobookshelf chính thức trên iOS vẫn được phân phối qua Apple TestFlight thay vì App Store, và khi chúng tôi kiểm tra liên kết tham gia TestFlight vào ngày 3 tháng 12 năm 2026, trang báo bản thử nghiệm đã đầy."}}, {"@type": "Question", "name": "ABS+ có tính phí tải xuống ngoại tuyến trên iPhone không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. ABS+ miễn phí theo giấy phép MIT trên App Store, bao gồm sẵn tính năng tải sách nói và podcast ngoại tuyến, không gói thuê bao, không mua hàng trong ứng dụng và không quảng cáo."}}, {"@type": "Question", "name": "Sách nói tải xuống có làm đầy bản sao lưu iCloud không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. ABS+ gắn cờ isExcludedFromBackup cho thư mục tệp phương tiện đã tải xuống để iOS loại các tệp âm thanh dung lượng lớn khỏi bản sao lưu iCloud, vì bạn luôn có thể tải lại chúng từ máy chủ của mình."}}, {"@type": "Question", "name": "Vị trí nghe của tôi sẽ ra sao khi nghe trên chuyến bay?", "acceptedAnswer": {"@type": "Answer", "text": "ABS+ ghi từng cập nhật vị trí vào bản lưu cục bộ nguyên tử và hộp thư đi chờ gửi trên iPhone. Khi điện thoại kết nối lại với máy chủ Audiobookshelf, ABS+ gửi tiến độ trong hàng đợi kèm cơ chế tự động thử lại để trình phát web và các thiết bị khác tiếp tục đúng từng giây."}}, {"@type": "Question", "name": "Đăng xuất khỏi ABS+ có làm mất các bản tải xuống không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Đăng xuất chỉ xóa thông tin đăng nhập, token và các tệp tiếp tục tải tạm thời, còn các bản tải xuống hoàn tất vẫn nằm nguyên trên máy theo URL máy chủ và ID tài khoản của bạn. Để giải phóng bộ nhớ, hãy xóa từng mục trong Cài đặt → Tải xuống; thao tác này không bao giờ đụng tới máy chủ."}}]}</script>
+<script defer src="https://lumen.borodutch.com/l.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/vi/" aria-label="Trang chủ ABS+">
+      <img src="/img/icon-80.webp" alt="" width="40" height="40">
+      <span class="wordmark" dir="ltr">ABS<span>+</span></span>
+    </a>
+    <nav><a href="/vi/tools/listening-time/">Công cụ tính</a><a href="https://github.com/backmeupplz/absplus">GitHub</a><a href="/privacy/">Quyền riêng tư</a></nav>
+  </header>
+
+  <main class="guide">
+    <h1>Nghe thư viện Audiobookshelf ngoại tuyến trên iPhone</h1>
+    <p class="lead">Để nghe nội dung từ máy chủ Audiobookshelf ngoại tuyến trên iPhone mà không cần chờ suất TestFlight hay trả phí thuê bao, hãy cài <a href="https://apps.apple.com/app/id6818353284">ABS+ từ App Store</a> (miễn phí, 2,4 MB, iOS 26.1 trở lên), đăng nhập vào máy chủ của bạn rồi chạm nút tải xuống ở bất kỳ cuốn sách hay tập podcast nào. Khi mất kết nối, ABS+ tự chuyển sang chế độ ngoại tuyến, phát các tệp âm thanh đã tải như một dòng thời gian liên tục duy nhất và xếp tiến độ nghe vào hộp thư đi cục bộ cho đến khi kết nối lại được với máy chủ.</p>
+    <p class="tested">Kiểm tra vào ngày 3 tháng 12 năm 2026 đối chiếu với mã nguồn ABS+ 1.3.0 (<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> mã nguồn Swift trên iOS: <code>Abs.swift</code>, <code>DownloadRetry.swift</code>, <code>Progress.swift</code>, <code>Screens.swift</code> và <code>RETAINED_DOWNLOADS.md</code>), App Store Lookup API trực tiếp của Apple và trang tham gia TestFlight chính thức của Audiobookshelf. Đợt kiểm tra này được đối chiếu trực tiếp từ mã nguồn và API cửa hàng thay vì chạy trên một chiếc iPhone vật lý.</p>
+
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id6818353284">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
+        Tải ABS+ trên App Store
+      </a>
+    </div>
+
+    <article class="prose">
+      <h2>So sánh các ứng dụng Audiobookshelf nghe ngoại tuyến trên iPhone</h2>
+      <p>Ứng dụng Audiobookshelf chính thức trên iOS vẫn được phân phối qua TestFlight, và khi chúng tôi kiểm tra <a href="https://testflight.apple.com/join/wiic7QIW">trang TestFlight của ứng dụng</a> vào ngày 3 tháng 12 năm 2026, trang hiển thị thông báo "This beta is full." (Bản thử nghiệm đã đầy). Trong số các ứng dụng gốc trên App Store được kiểm tra qua App Store API của Apple cùng ngày, ABS+ là ứng dụng duy nhất cho phép tải xuống ngoại tuyến miễn phí mà không cần gói thuê bao hay mua mở khóa.</p>
+
+      <div class="table-wrap">
+        <table class="cards">
+          <thead>
+            <tr>
+              <th>Ứng dụng</th>
+              <th>Tải ngoại tuyến</th>
+              <th>Dung lượng</th>
+              <th>iOS tối thiểu</th>
+              <th>Mã nguồn mở</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="us">
+              <td data-label="Ứng dụng">ABS+ (v1.3.0)</td>
+              <td data-label="Tải ngoại tuyến">Miễn phí</td>
+              <td data-label="Dung lượng">2.4 MB</td>
+              <td data-label="iOS tối thiểu">iOS 26.1</td>
+              <td data-label="Mã nguồn mở">Có (MIT)</td>
+            </tr>
+            <tr>
+              <td data-label="Ứng dụng">plappa (v1.6.4)</td>
+              <td data-label="Tải ngoại tuyến">Mua mở khóa</td>
+              <td data-label="Dung lượng">49.0 MB</td>
+              <td data-label="iOS tối thiểu">iOS 16.0</td>
+              <td data-label="Mã nguồn mở">Không</td>
+            </tr>
+            <tr>
+              <td data-label="Ứng dụng">ShelfPlayer (v3.3.1)</td>
+              <td data-label="Tải ngoại tuyến">Thuê bao</td>
+              <td data-label="Dung lượng">65.1 MB</td>
+              <td data-label="iOS tối thiểu">iOS 26.0</td>
+              <td data-label="Mã nguồn mở">Không</td>
+            </tr>
+            <tr>
+              <td data-label="Ứng dụng">ABS chính thức trên iOS</td>
+              <td data-label="Tải ngoại tuyến">Bản beta đã đầy</td>
+              <td data-label="Dung lượng">TestFlight</td>
+              <td data-label="iOS tối thiểu">TestFlight</td>
+              <td data-label="Mã nguồn mở">Có (GPL-3.0)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Phiên bản ứng dụng, dung lượng tải và yêu cầu iOS tối thiểu được đọc từ US iTunes Lookup API của Apple vào ngày 3 tháng 12 năm 2026 (ABS+ id 6818353284, plappa id 6475201956, ShelfPlayer id 6475221163). Trên trang App Store của mình, plappa ghi rõ tính năng tải ngoại tuyến yêu cầu mua một lần hoặc đăng ký gói tự động gia hạn; ShelfPlayer xếp tính năng nghe ngoại tuyến vào gói thuê bao trả phí. Lưu ý yêu cầu iOS trước khi cài: ABS+ yêu cầu iOS 26.1 trở lên, còn plappa hỗ trợ từ iOS 16.0.</p>
+
+      <h2>Từng bước: tải xuống và nghe ngoại tuyến trên iPhone bằng ABS+</h2>
+      <ol>
+        <li><strong>Cài đặt ABS+ và đăng nhập vào máy chủ của bạn.</strong> Cài <a href="https://apps.apple.com/app/id6818353284">ABS+ cho Audiobookshelf</a> từ App Store (phát hành từ ngày 11 tháng 10 năm 2026; v1.3.0 còn bổ sung thanh bên gốc và bố cục chia đôi cho iPad). Nhập URL máy chủ Audiobookshelf, tên người dùng và mật khẩu của bạn. ABS+ chỉ kết nối với máy chủ của bạn, lưu token đăng nhập trong iOS Keychain và không bao giờ lưu mật khẩu.</li>
+        <li><strong>Tải cả cuốn sách nói hoặc một tập podcast riêng lẻ.</strong> Mở bất kỳ cuốn sách hoặc tập podcast nào rồi chạm nút tải xuống ngay cạnh nút Phát. ABS+ tải từng bản âm thanh từ điểm cuối <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> trên máy chủ, lưu hàng đợi tải xuống vào bộ nhớ bền vững để các lượt tải dở tiếp tục chạy khi mở lại ứng dụng, và ghép sách nhiều tệp thành một dòng thời gian phát liên tục.</li>
+        <li><strong>Để các lượt tải bị gián đoạn tự động tiếp tục.</strong> Nếu Wi-Fi rớt giữa chừng, ABS+ lưu dữ liệu tiếp tục tải tại <code>Application Support/resume</code> và tự động thử lại tối đa năm lần theo thời gian chờ tăng dần, đồng thời làm mới token phiên nếu cần. Nếu lượt tải vẫn lỗi (chẳng hạn do lỗi chứng chỉ TLS, lỗi HTTP hoặc phiên đăng nhập hết hạn), ABS+ sẽ tạm dừng kèm nguyên nhân cụ thể và đặt nút <strong>Thử lại</strong> ngay bên cạnh tựa đó trong <strong>Cài đặt &rarr; Tải xuống</strong>.</li>
+        <li><strong>Tiếp tục nghe tự động khi mất mạng.</strong> Bạn không cần gạt công tắc chế độ máy bay trong ứng dụng. Bất cứ khi nào ABS+ gặp lỗi mạng lúc kết nối tới máy chủ, ứng dụng tự động chuyển sang chế độ ngoại tuyến: tiêu đề màn hình Thư viện đổi thành <strong>Đã tải xuống</strong>, danh sách Đã phát gần đây và Yêu thích lọc chỉ còn các mục đã tải, còn màn hình podcast chỉ hiển thị những tập đã tải xuống.</li>
+        <li><strong>Kết nối lại để tiến độ tự đồng bộ về máy chủ.</strong> Khi ngoại tuyến, mọi cập nhật vị trí nghe đều được ghi nguyên tử vào tệp tiến độ cục bộ và hộp thư đi chờ gửi (<code>ProgressDisk</code> trong <code>Progress.swift</code>). Ngay khi iPhone kết nối lại với máy chủ Audiobookshelf của bạn, ABS+ đẩy hết hộp thư đi với thời gian chờ lùi theo hàm mũ (tối đa 300 giây giữa các lần thử lại), cập nhật cả trình phát web lẫn các thiết bị khác đăng nhập cùng máy chủ. Nếu bạn đang chia sẻ tiến độ cuốn sách đó với một tài khoản liên kết, các cập nhật chờ gửi cũng đồng bộ cho tài khoản đó.</li>
+        <li><strong>Kiểm tra dung lượng hoặc xóa bản tải xuống an toàn.</strong> Vào <strong>Cài đặt &rarr; Tải xuống</strong> để xem tổng số mục và số megabyte đã dùng trên iPhone. Vuốt sang trái trên một tựa rồi chạm <strong>Xóa</strong>, hoặc chạm <strong>Xóa tất cả</strong> để dọn sạch toàn bộ bản tải xuống cùng lúc. Xóa bản tải xuống chỉ xóa bản sao cục bộ trên điện thoại và không bao giờ xóa bất cứ thứ gì trên máy chủ Audiobookshelf của bạn.</li>
+      </ol>
+
+      <h2>Cách ABS+ bảo vệ dung lượng iCloud và bản tải xuống nhiều máy chủ</h2>
+      <p>Hai chi tiết triển khai trong mã nguồn iOS giúp tránh những phiền toái quen thuộc khi nghe sách nói ngoại tuyến. Thứ nhất, ABS+ đặt <code>isExcludedFromBackup = true</code> cho thư mục tệp phương tiện đã tải xuống (<code>Abs.swift</code>), nên việc tải mười gigabyte sách nói trước chuyến đi sẽ không bao giờ làm đầy hạn mức sao lưu iCloud của bạn.</p>
+      <p>Thứ hai, các bản tải xuống hoàn tất được phân vùng trên ổ đĩa theo mã băm SHA-256 kết hợp giữa URL máy chủ và ID người dùng Audiobookshelf cố định của bạn (được ghi trong <code>RETAINED_DOWNLOADS.md</code>). Nếu bạn đăng xuất khỏi ABS+, ứng dụng xóa thông tin đăng nhập, bộ nhớ đệm phiên và các tệp tiếp tục tải tạm thời, nhưng vẫn giữ nguyên các bản tải xuống đã hoàn tất ("Đăng xuất? Các bản tải xuống vẫn được giữ lại."). Khi đăng nhập lại đúng máy chủ và tài khoản đó, các tệp được giữ lại sẽ kết nối ngay lập tức mà không phải tải lại.</p>
+
+      <h2>Câu hỏi thường gặp</h2>
+      <h3>Vì sao tôi không cài được ứng dụng Audiobookshelf chính thức trên iOS?</h3>
+      <p>Ứng dụng Audiobookshelf chính thức trên iOS vẫn được phân phối qua Apple TestFlight thay vì App Store, và khi chúng tôi kiểm tra liên kết tham gia TestFlight vào ngày 3 tháng 12 năm 2026, trang báo bản thử nghiệm đã đầy.</p>
+
+      <h3>ABS+ có tính phí tải xuống ngoại tuyến trên iPhone không?</h3>
+      <p>Không. ABS+ miễn phí theo giấy phép MIT trên App Store, bao gồm sẵn tính năng tải sách nói và podcast ngoại tuyến, không gói thuê bao, không mua hàng trong ứng dụng và không quảng cáo.</p>
+
+      <h3>Sách nói tải xuống có làm đầy bản sao lưu iCloud không?</h3>
+      <p>Không. ABS+ gắn cờ <code>isExcludedFromBackup</code> cho thư mục tệp phương tiện đã tải xuống để iOS loại các tệp âm thanh dung lượng lớn khỏi bản sao lưu iCloud, vì bạn luôn có thể tải lại chúng từ máy chủ của mình.</p>
+
+      <h3>Vị trí nghe của tôi sẽ ra sao khi nghe trên chuyến bay?</h3>
+      <p>ABS+ ghi từng cập nhật vị trí vào bản lưu cục bộ nguyên tử và hộp thư đi chờ gửi trên iPhone. Khi điện thoại kết nối lại với máy chủ Audiobookshelf, ABS+ gửi tiến độ trong hàng đợi kèm cơ chế tự động thử lại để trình phát web và các thiết bị khác tiếp tục đúng từng giây.</p>
+
+      <h3>Đăng xuất khỏi ABS+ có làm mất các bản tải xuống không?</h3>
+      <p>Không. Đăng xuất chỉ xóa thông tin đăng nhập, token và các tệp tiếp tục tải tạm thời, còn các bản tải xuống hoàn tất vẫn nằm nguyên trên máy theo URL máy chủ và ID tài khoản của bạn. Để giải phóng bộ nhớ, hãy xóa từng mục trong <strong>Cài đặt &rarr; Tải xuống</strong>; thao tác này không bao giờ đụng tới máy chủ.</p>
+    </article>
+
+    <section class="cta">
+      <h2>Mang thư viện Audiobookshelf theo bạn mọi nơi</h2>
+      <p>ABS+ là ứng dụng gốc 2,4 MB cho iPhone và iPad kết nối với máy chủ Audiobookshelf của riêng bạn, có tải xuống ngoại tuyến miễn phí, tự động đồng bộ tiến độ và không theo dõi. Sắp có chuyến bay? Xem cuốn sách của bạn mất bao lâu để nghe xong bằng <a href="/vi/tools/listening-time/">công cụ tính tốc độ và thời gian nghe sách nói</a> của chúng tôi.</p>
+      <a class="store" href="https://apps.apple.com/app/id6818353284">Tải ABS+ trên App Store</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a href="/vi/">Trang chủ ABS+</a>
+      <a href="/vi/tools/listening-time/">Tính thời gian nghe sách nói</a>
+      <a href="/privacy/">Chính sách quyền riêng tư</a>
+      <a href="https://blog.absplus.app/">Blog (bằng tiếng Anh)</a>
+      <a href="https://github.com/backmeupplz/absplus">Mã nguồn trên GitHub</a>
+      <a href="mailto:absplus@borodutch.com">absplus@borodutch.com</a>
+    </div>
+    <nav class="langs" aria-label="Ngôn ngữ"><a href="/offline-iphone/" hreflang="en" lang="en">English</a> <a href="/ar/offline-iphone/" hreflang="ar" lang="ar">العربية</a> <a href="/de/offline-iphone/" hreflang="de" lang="de">Deutsch</a> <a href="/es/offline-iphone/" hreflang="es" lang="es">Español</a> <a href="/fr/offline-iphone/" hreflang="fr" lang="fr">Français</a> <a href="/hi/offline-iphone/" hreflang="hi" lang="hi">हिन्दी</a> <a href="/id/offline-iphone/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/it/offline-iphone/" hreflang="it" lang="it">Italiano</a> <a href="/ja/offline-iphone/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/offline-iphone/" hreflang="ko" lang="ko">한국어</a> <a href="/nl/offline-iphone/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/offline-iphone/" hreflang="pl" lang="pl">Polski</a> <a href="/pt-br/offline-iphone/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/pt-pt/offline-iphone/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/ru/offline-iphone/" hreflang="ru" lang="ru">Русский</a> <a href="/sv/offline-iphone/" hreflang="sv" lang="sv">Svenska</a> <a href="/th/offline-iphone/" hreflang="th" lang="th">ไทย</a> <a href="/tr/offline-iphone/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/offline-iphone/" hreflang="uk" lang="uk">Українська</a> <a href="/vi/offline-iphone/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a> <a href="/zh-hans/offline-iphone/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/offline-iphone/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+
+    <p>ABS+ là ứng dụng độc lập, không liên kết với và không được dự án Audiobookshelf chứng thực.</p>
+  </footer>
+</div>
+</body>
+</html>
