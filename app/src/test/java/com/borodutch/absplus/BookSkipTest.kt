@@ -1,6 +1,8 @@
 package com.borodutch.absplus
 
+import android.content.Intent
 import android.os.Looper
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.media3.common.MediaItem
@@ -31,8 +33,10 @@ class BookSkipTest {
     private lateinit var controller: MediaController
     private lateinit var items: List<MediaItem>
     private lateinit var session: MediaSession
-    private val book = Now("skip-fixture", null, "Two files", "Fixture", listOf(
+    private lateinit var service: PlayerService
+    private val twoFiles = Now("skip-fixture", null, "Two files", "Fixture", listOf(
         Track("one", ".wav", 0, 100.0, 0.0), Track("two", ".wav", 0, 50.0, 100.0)))
+    private var book = twoFiles
 
     private fun drainUntil(message: () -> String = { "Media3 command did not settle" }, check: () -> Boolean) {
         val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
@@ -46,15 +50,17 @@ class BookSkipTest {
     private fun views(v: View): List<View> = listOf(v) + if (v is ViewGroup)
         (0 until v.childCount).flatMap { views(v.getChildAt(it)) } else emptyList()
 
-    private fun withSession(test: (Main, Player, MediaController) -> Unit) {
+    private fun withSession(fixture: Now = twoFiles, test: (Main, Player, MediaController) -> Unit) {
+        book = fixture
         Abs.init(RuntimeEnvironment.getApplication())
         Abs.logout()
         login()
         Abs.offline = true
         val activity = Robolectric.buildActivity(Main::class.java).create()
-        val service = Robolectric.buildService(PlayerService::class.java).create()
+        val serviceController = Robolectric.buildService(PlayerService::class.java).create()
+        service = serviceController.get()
         val field = PlayerService::class.java.getDeclaredField("session").apply { isAccessible = true }
-        session = field.get(service.get()) as MediaSession
+        session = field.get(service) as MediaSession
         val future = MediaController.Builder(activity.get(), session.token).buildAsync()
         try {
             drainUntil { future.isDone }
@@ -76,13 +82,13 @@ class BookSkipTest {
             session.player.setMediaItems(items, 0, 0)
             session.player.setPlaybackSpeed(1.5f)
             session.player.prepare()
-            drainUntil { controller.mediaItemCount == 2 && controller.isCommandAvailable(Player.COMMAND_SEEK_BACK) }
+            drainUntil { controller.mediaItemCount == book.tracks.size && controller.isCommandAvailable(Player.COMMAND_SEEK_BACK) }
             test(activity.get(), session.player, controller)
         } finally {
             Abs.clearPlayback() // no progress push during fixture teardown
             MediaController.releaseFuture(future)
             shadowOf(Looper.getMainLooper()).idle()
-            service.destroy()
+            serviceController.destroy()
             activity.destroy()
         }
     }
@@ -105,7 +111,8 @@ class BookSkipTest {
     private fun position(p: Player, t: Double) {
         val (i, ms) = book.at(t)
         raw(p).seekTo(i, ms)
-        drainUntil { controller.currentMediaItemIndex == i && controller.currentPosition == (t * 1000).toLong() &&
+        drainUntil({ "Position $t: controller ${controller.currentMediaItemIndex}/${controller.currentPosition}, back ${controller.isCommandAvailable(Player.COMMAND_SEEK_BACK)}, forward ${controller.isCommandAvailable(Player.COMMAND_SEEK_FORWARD)}, player ${raw(p).currentMediaItemIndex}/${raw(p).currentPosition} ${p.currentPosition}" }) {
+            controller.currentMediaItemIndex == i && controller.currentPosition == (t * 1000).toLong() &&
             controller.isCommandAvailable(Player.COMMAND_SEEK_BACK) && controller.isCommandAvailable(Player.COMMAND_SEEK_FORWARD) }
         shadowOf(Looper.getMainLooper()).idle()
     }
@@ -171,7 +178,14 @@ class BookSkipTest {
         // A newly bound identical title must not authorize the old service playlist.
         p.seekBack()
         p.seekForward()
+        p.seekToPrevious()
         assertEquals(1, p.currentMediaItemIndex)
+        assertEquals(10_000L, p.currentPosition)
+        // On the first file a raw next would jump to the second.
+        p.setMediaItems(staleItems, 0, 10_000)
+        p.seekToNext()
+        p.seekToNextMediaItem()
+        assertEquals(0, p.currentMediaItemIndex)
         assertEquals(10_000L, p.currentPosition)
         // Exercise the asynchronous controller path too, after account cleanup settles.
         shadowOf(Looper.getMainLooper()).idle()
@@ -194,13 +208,24 @@ class BookSkipTest {
     }
 
     @Test fun staleBookOrEmptyPlaylistCannotSeekAnotherTitle() = withSession { _, p, _ ->
+        // On the first file a raw next would jump to the second.
+        position(p, 10.0)
+        Abs.bindPlayback(Now("other", null, "Other", "", book.tracks), Abs.scope(playback = true))
+        p.seekToNext()
+        p.seekToNextMediaItem()
+        assertEquals(0, p.currentMediaItemIndex)
+        assertEquals(10_000L, p.currentPosition)
+        Abs.bindPlayback(book, Abs.scope(playback = true))
         position(p, 110.0)
         Abs.bindPlayback(Now("other", null, "Other", "", book.tracks), Abs.scope(playback = true))
         p.seekBack()
+        p.seekToPrevious()
         assertEquals(1, p.currentMediaItemIndex)
         assertEquals(10_000L, p.currentPosition)
         Abs.clearPlayback()
         p.seekForward()
+        p.seekToPrevious()
+        assertEquals(1, p.currentMediaItemIndex)
         assertEquals(10_000L, p.currentPosition)
         Abs.bindPlayback(book, Abs.scope(playback = true))
         p.clearMediaItems()
@@ -228,5 +253,72 @@ class BookSkipTest {
         remote.setMediaItems(items, 1, 135_000)
         assertEquals(135_000L, remote.currentPosition)
         drainUntil { raw(p).currentMediaItemIndex == 1 && raw(p).currentPosition == 35_000L && remote.currentPosition == 135_000L }
+    }
+
+    // The headset/Bluetooth key route: Media3 handles ACTION_MEDIA_BUTTON in the session, the same as from the platform session.
+    private fun press(key: Int) = listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).forEach {
+        service.onStartCommand(Intent(Intent.ACTION_MEDIA_BUTTON).putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(it, key)), 0, 1)
+    }
+
+    @Test fun previousAndNextSkipThirtySecondsInBookTime() = withSession { _, p, remote ->
+        for (play in listOf(false, true)) {
+            p.playWhenReady = play
+            position(p, 110.0)
+            // The last file has no next file, yet next is offered.
+            for (command in listOf(Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
+                Player.COMMAND_SEEK_TO_NEXT, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)) {
+                assertTrue(p.isCommandAvailable(command))
+                assertTrue(p.availableCommands.contains(command))
+                assertTrue(remote.isCommandAvailable(command))
+            }
+            remote.seekToPrevious(); expect(p, 80.0, play)
+            remote.seekToNext(); expect(p, 110.0, play)
+            remote.seekToNext(); expect(p, 140.0, play)
+            remote.seekToPreviousMediaItem(); expect(p, 110.0, play)
+            remote.seekToNextMediaItem(); expect(p, 140.0, play)
+            position(p, 95.0); remote.seekToNext(); expect(p, 125.0, play)
+            position(p, 40.0); remote.seekToPrevious(); expect(p, 10.0, play)
+            remote.seekToPrevious(); expect(p, 0.0, play)
+        }
+    }
+
+    @Test fun headsetPreviousAndNextSkipThirtySeconds() = withSession { _, p, _ ->
+        position(p, 110.0); press(KeyEvent.KEYCODE_MEDIA_PREVIOUS); expect(p, 80.0)
+        press(KeyEvent.KEYCODE_MEDIA_NEXT); expect(p, 110.0)
+        press(KeyEvent.KEYCODE_MEDIA_NEXT); expect(p, 140.0)
+        position(p, 40.0); press(KeyEvent.KEYCODE_MEDIA_NEXT); expect(p, 70.0)
+        press(KeyEvent.KEYCODE_MEDIA_PREVIOUS); expect(p, 40.0)
+    }
+
+    @Test fun singleFileBookPreviousDoesNotRestartIt() = withSession(
+        Now("skip-single", null, "One file", "Fixture", listOf(Track("one", ".wav", 0, 100.0, 0.0)))) { _, p, remote ->
+        position(p, 50.0)
+        assertTrue(remote.isCommandAvailable(Player.COMMAND_SEEK_TO_NEXT))
+        press(KeyEvent.KEYCODE_MEDIA_PREVIOUS); expect(p, 20.0)
+        press(KeyEvent.KEYCODE_MEDIA_NEXT); expect(p, 50.0)
+        remote.seekToPrevious(); expect(p, 20.0)
+        remote.seekToNext(); expect(p, 50.0)
+    }
+
+    @Test fun previousAndNextAreOfferedWhileAFilePreparesButNotOnAnEmptyQueue() = withSession { _, p, _ ->
+        val all = listOf(Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
+            Player.COMMAND_SEEK_TO_NEXT, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
+        // A new queue's placeholder timeline isn't seekable until the file prepares; skip() seeks by index meanwhile.
+        p.setMediaItems(items, 1, 110_000)
+        assertFalse(p.isCommandAvailable(Player.COMMAND_SEEK_BACK))
+        for (command in all) {
+            assertTrue(p.isCommandAvailable(command))
+            assertTrue(p.availableCommands.contains(command))
+        }
+        // and lands in book time without waiting for it
+        p.seekToNext(); expect(p, 140.0)
+        p.setMediaItems(items, 1, 110_000)
+        assertFalse(p.isCommandAvailable(Player.COMMAND_SEEK_BACK))
+        p.seekToPrevious(); expect(p, 80.0)
+        p.clearMediaItems()
+        for (command in all) {
+            assertFalse(p.isCommandAvailable(command))
+            assertFalse(p.availableCommands.contains(command))
+        }
     }
 }

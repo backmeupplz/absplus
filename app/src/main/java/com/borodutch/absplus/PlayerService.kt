@@ -18,6 +18,8 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import java.lang.reflect.InvocationTargetException
+import java.lang.reflect.Proxy
 
 /** Session commands (full player, notification and remote controllers) share book-relative skips.
  * ExoPlayer's default seekBack/seekForward stop at the current media item's boundaries.
@@ -66,6 +68,41 @@ internal class BookPlayer(player: Player) : ForwardingPlayer(player) {
 
     override fun seekBack() = skip(-seekBackIncrement)
     override fun seekForward() = skip(seekForwardIncrement)
+
+    // Previous/next (shade, lock screen, Bluetooth, headset buttons) skip 30 s like iOS instead of jumping files or
+    // restarting a single-file book. They are offered whenever the queue isn't empty: also on the last file, and while a
+    // streamed file still prepares (seek back/forward are not, but skip() seeks by index).
+    override fun seekToPrevious() = seekBack()
+    override fun seekToPreviousMediaItem() = seekBack()
+    override fun seekToNext() = seekForward()
+    override fun seekToNextMediaItem() = seekForward()
+
+    private val previousNext = intArrayOf(Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
+        Player.COMMAND_SEEK_TO_NEXT, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
+    private fun skips(c: Player.Commands) = c.buildUpon().removeAll(*previousNext)
+        .apply { if (c.contains(Player.COMMAND_SEEK_TO_PREVIOUS)) addAll(*previousNext) }.build()
+    override fun getAvailableCommands() = skips(super.getAvailableCommands())
+    override fun isCommandAvailable(command: Int) =
+        super.isCommandAvailable(if (command in previousNext) Player.COMMAND_SEEK_TO_PREVIOUS else command)
+
+    // Listeners (the session's media3 controllers, including the notification's) get the same command set. A Proxy
+    // forwards every callback, also ones Media3 adds later (Kotlin's `by` drops Java default methods); it matches the
+    // Commands argument by type, not by a method name R8 may rename.
+    private val listeners = java.util.IdentityHashMap<Player.Listener, Player.Listener>()
+    override fun addListener(listener: Player.Listener) {
+        val mapped = Proxy.newProxyInstance(Player.Listener::class.java.classLoader, arrayOf(Player.Listener::class.java)) { proxy, method, args ->
+            if (method.declaringClass == Any::class.java) when (method.name) {
+                "equals" -> proxy === args?.get(0)
+                "hashCode" -> System.identityHashCode(proxy)
+                else -> "BookPlayer listener"
+            } else try {
+                method.invoke(listener, *(args ?: emptyArray()).map { if (it is Player.Commands) skips(it) else it }.toTypedArray())
+            } catch (e: InvocationTargetException) { throw e.targetException }
+        } as Player.Listener
+        synchronized(listeners) { if (listeners.putIfAbsent(listener, mapped) == null) super.addListener(mapped) }
+    }
+    override fun removeListener(listener: Player.Listener) =
+        super.removeListener(synchronized(listeners) { listeners.remove(listener) } ?: listener)
 
     private fun skip(deltaMs: Long) {
         val captured = Abs.nowScope ?: return
