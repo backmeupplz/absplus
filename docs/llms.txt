@@ -11,7 +11,7 @@ It's free and open source with no ads, analytics or account, and it only talks t
 - Saves progress to your server, so the web player and other Audiobookshelf apps continue from the same spot.
 - Shares progress on a title with another account, for example a partner on a road trip.
 - Syncs favorites between devices and shows series the way your server has them.
-- About 4 MB on Android and 1 MB on iPhone, built natively for each.
+- About 4 MB on Android and 2.4 MB on iPhone, built natively for each.
 
 ## Get it
 

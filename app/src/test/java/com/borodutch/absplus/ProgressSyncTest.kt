@@ -177,6 +177,7 @@ class ProgressSyncTest {
             when (method.name) {
                 "getCurrentMediaItem" -> androidx.media3.common.MediaItem.Builder().setMediaId(Abs.mediaId(n, Abs.nowScope!!, 0)).build()
                 "getCurrentMediaItemIndex" -> 0
+                "getMediaItemCount" -> n.tracks.size
                 "getPlaybackState" -> if (finished) androidx.media3.common.Player.STATE_ENDED else androidx.media3.common.Player.STATE_READY
                 "getCurrentPosition" -> (position * 1000).toLong()
                 else -> error("Unexpected player read: " + method.name)

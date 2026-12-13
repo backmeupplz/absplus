@@ -7,6 +7,7 @@ import android.util.Base64
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -602,7 +603,9 @@ object Abs {
 
     fun loadNow() = runCatching { Now.of(JSONObject(p.getString("now", null)!!)) }.getOrNull()
 
-    fun pos(pl: Player, n: Now) = (n.tracks.getOrNull(pl.currentMediaItemIndex)?.start ?: 0.0) + pl.currentPosition / 1000.0
+    /** Book time (s). The service's ExoPlayer counts within the current file; [BookPlayer] and its controllers count the whole book. */
+    fun pos(pl: Player, n: Now) = if (pl is ExoPlayer) (n.tracks.getOrNull(pl.currentMediaItemIndex)?.start ?: 0.0) + pl.currentPosition / 1000.0
+        else pl.currentPosition / 1000.0
 
     private fun remote(name: String, key: String, captured: Scope) = runCatching {
         val request = inScope(captured) { scope() }

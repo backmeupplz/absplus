@@ -544,7 +544,9 @@ struct ItemView: View {
                 Button { playback.play(n) } label: {
                     Group {
                         if player.preparing == n.key { ProgressView("Preparing…") }
-                        else { Label(p > 0 && p < 1 ? "Resume" : "Play", systemImage: "play.fill") }
+                        else { Label(p > 0 && p < 1 ? "Resume" : "Play", systemImage: "play.fill")
+                            // a List row tints the icon with the accent, which vanishes on the prominent button
+                            .foregroundStyle(n.tracks.isEmpty ? AnyShapeStyle(.secondary) : AnyShapeStyle(.white)) }
                     }.frame(minWidth: 96)
                 }
                 .buttonStyle(.borderedProminent)

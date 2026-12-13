@@ -1296,8 +1296,9 @@ class Main : AppCompatActivity() {
         Abs.bindPlayback(n, captured)
         Abs.saveNow(n)
         if (play) Abs.addHistory(n)
-        val (i, ms) = n.at(if (t > n.duration - 5) 0.0 else t)
-        c.setMediaItems(Abs.mediaItems(n, captured), i, ms)
+        val target = if (t > n.duration - 5) 0.0 else t
+        // BookPlayer takes the start in book time, so the controller shows it before the session answers.
+        c.setMediaItems(Abs.mediaItems(n, captured), n.at(target).first, (target * 1000).toLong())
         c.setPlaybackSpeed(Abs.p.getFloat("speed", 1f))
         c.prepare()
         if (!play) return@ifCurrent updatePlayer()
@@ -1308,8 +1309,7 @@ class Main : AppCompatActivity() {
 
     private fun seek(t: Double) {
         val n = Abs.now ?: return
-        val (i, ms) = n.at(t)
-        ctl?.seekTo(i, ms)
+        ctl?.seekTo(n.at(t).first, (t * 1000).toLong()) // book time, see BookPlayer
     }
 
     private fun miniPlayer(): MaterialCardView {

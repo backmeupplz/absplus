@@ -12,7 +12,7 @@ ABS+ is a small, fast Audiobookshelf client for iPhone and Android that streams 
 Checked on November 6, 2026, against the apps' own store listings and the Audiobookshelf docs' list of community apps.
 
 - The **official Audiobookshelf app** comes from the Audiobookshelf project itself and runs on Android and iOS. ABS+ is a separate, smaller app that saves progress to the same server, so you can use both and each continues from the same spot.
-- **ShelfPlayer** and **Plappa** are iPhone and iPad apps, and **Lissen** is an Android app. ABS+ is one app on both phones, built natively for each: about 4 MB on Android and 1 MB on iPhone.
+- **ShelfPlayer** and **Plappa** are iPhone and iPad apps, and **Lissen** is an Android app. ABS+ is one app on both phones, built natively for each: about 4 MB on Android and 2.4 MB on iPhone.
 - ABS+ is free in full, with no ads, no in-app purchases, no analytics and no account with us, and offline downloads are part of the free app. It talks only to the server you sign in to.
 - ABS+ deliberately does less than the bigger apps: it plays, downloads and syncs audiobooks and podcasts, and it leaves managing your server to the Audiobookshelf web app.
 

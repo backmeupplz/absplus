@@ -21,8 +21,49 @@ import androidx.media3.session.MediaSessionService
 
 /** Session commands (full player, notification and remote controllers) share book-relative skips.
  * ExoPlayer's default seekBack/seekForward stop at the current media item's boundaries.
+ * While the queue is the bound book's files, every position and duration it reports, and the position given to seekTo
+ * and setMediaItems(items, i, ms), is book time (which picks the file), so the system controls (shade, lock screen,
+ * Bluetooth) show the whole book rather than the current file.
  */
 internal class BookPlayer(player: Player) : ForwardingPlayer(player) {
+    private fun book(): Now? {
+        val n = Abs.now ?: return null
+        val s = Abs.nowScope ?: return null
+        return n.takeIf { mediaItemCount == it.tracks.size && currentMediaItem?.mediaId == Abs.mediaId(it, s, currentMediaItemIndex) }
+    }
+    private fun start(n: Now) = (n.tracks[currentMediaItemIndex].start * 1000).toLong()
+    private fun inBook(ms: Long) = book()?.let { if (ms == C.TIME_UNSET) ms else ms + start(it) } ?: ms
+
+    override fun getCurrentPosition() = inBook(super.getCurrentPosition())
+    override fun getContentPosition() = inBook(super.getContentPosition())
+    override fun getBufferedPosition() = inBook(super.getBufferedPosition())
+    override fun getContentBufferedPosition() = inBook(super.getContentBufferedPosition())
+    override fun getDuration() = book()?.let { (it.duration * 1000).toLong() } ?: super.getDuration()
+    override fun getContentDuration() = book()?.let { (it.duration * 1000).toLong() } ?: super.getContentDuration()
+
+    override fun seekTo(positionMs: Long) {
+        val n = book() ?: return super.seekTo(positionMs)
+        val (i, ms) = n.at(positionMs.coerceAtLeast(0) / 1000.0)
+        super.seekTo(i, ms)
+    }
+
+    // The app seeks with an index: unlike seekTo(ms), that command is available while the current file is still preparing.
+    override fun seekTo(mediaItemIndex: Int, positionMs: Long) {
+        val n = book() ?: return super.seekTo(mediaItemIndex, positionMs)
+        if (positionMs == C.TIME_UNSET) return super.seekTo(mediaItemIndex, positionMs)
+        val (i, ms) = n.at(positionMs.coerceAtLeast(0) / 1000.0)
+        super.seekTo(i, ms)
+    }
+
+    override fun setMediaItems(mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long) {
+        val n = Abs.now
+        val s = Abs.nowScope
+        if (n == null || s == null || startPositionMs == C.TIME_UNSET || mediaItems.size != n.tracks.size ||
+            mediaItems.withIndex().any { (i, it) -> it.mediaId != Abs.mediaId(n, s, i) }) return super.setMediaItems(mediaItems, startIndex, startPositionMs)
+        val (i, ms) = n.at(startPositionMs.coerceAtLeast(0) / 1000.0)
+        super.setMediaItems(mediaItems, i, ms)
+    }
+
     override fun seekBack() = skip(-seekBackIncrement)
     override fun seekForward() = skip(seekForwardIncrement)
 
@@ -35,7 +76,7 @@ internal class BookPlayer(player: Player) : ForwardingPlayer(player) {
                 currentMediaItem?.mediaId != Abs.mediaId(n, captured, currentMediaItemIndex)) return@ifCurrent
             val target = (Abs.pos(this, n) + deltaMs / 1000.0).coerceIn(0.0, n.duration)
             val (i, ms) = n.at(target)
-            seekTo(i, ms)
+            super.seekTo(i, ms)
         }
     }
 }
@@ -163,7 +204,8 @@ class PlayerService : MediaSessionService() {
         val captured = Abs.nowScope ?: return
         Abs.ifCurrent(captured) {
             val n = Abs.now ?: return@ifCurrent
-            if (p.currentMediaItem?.mediaId != Abs.mediaId(n, captured, p.currentMediaItemIndex)) return@ifCurrent
+            // A queue of another file count (the server's files changed, the new queue not set yet) has no book time.
+            if (p.mediaItemCount != n.tracks.size || p.currentMediaItem?.mediaId != Abs.mediaId(n, captured, p.currentMediaItemIndex)) return@ifCurrent
             val pos = if (finished) n.duration else Abs.pos(p, n)
             Abs.push(n, pos, finished, intentionalPlayback)
             if (finished && n.ep == null) RatingPrompt.finished(this)
