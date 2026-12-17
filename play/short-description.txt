@@ -1,1 +1,1 @@
-Stream or download audiobooks and podcasts from your own Audiobookshelf server.
+Fast, ad-free Audiobookshelf client app with offline downloads and sync.

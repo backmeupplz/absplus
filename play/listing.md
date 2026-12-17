@@ -4,10 +4,11 @@
 ABS+ for Audiobookshelf
 
 ## Short description (max 80)
-Stream or download audiobooks and podcasts from your own Audiobookshelf server.
+Fast, ad-free Audiobookshelf client app with offline downloads and sync.
 
 ## Full description (max 4000)
-ABS+ is an Audiobookshelf client for Android: a small, fast app with no ads that streams audiobooks and podcasts from your own Audiobookshelf server and downloads them for offline listening. It's made for people who run an Audiobookshelf server, or listen on one that a friend or family member runs. Sign in with your server address, username and password, and your books and podcasts are right there.
+ABS+ is a fast, ad-free Audiobookshelf client app for Android (4.2 MB) that streams audiobooks and podcasts from your own server and downloads them for offline listening.
+Free and open source with no ads or analytics, it syncs your playback position, Continue listening list, and Favorites directly back to your Audiobookshelf server—just sign in with your server address, username, and password.
 
 LISTEN
 • Stream audiobooks and podcast episodes from your server
