@@ -181,11 +181,11 @@
 
   <main class="guide">
     <h1>iPhone에서 Audiobookshelf 라이브러리를 오프라인으로 듣기</h1>
-    <p class="lead">TestFlight 빈자리를 기다리거나 구독료를 내지 않고 iPhone에서 Audiobookshelf 서버를 오프라인으로 들으려면, <a href="https://apps.apple.com/app/id6818353284">App Store에서 ABS+</a>(무료, 2.4 MB, iOS 26.1 이상)를 설치한 뒤 서버에 로그인하고 원하는 책이나 팟캐스트 에피소드에서 다운로드 버튼을 탭하세요. 연결이 끊어지면 ABS+가 알아서 오프라인 모드로 전환하고, 다운로드한 오디오 파일을 하나의 연속된 타임라인으로 재생하며, 청취 진행 상황은 로컬 발신함에 쌓아 두었다가 서버와 다시 연결되면 동기화합니다.</p>
+    <p class="lead">TestFlight 빈자리를 기다리거나 구독료를 내지 않고 iPhone에서 Audiobookshelf 서버를 오프라인으로 들으려면, <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-ko&amp;mt=8">App Store에서 ABS+</a>(무료, 2.4 MB, iOS 26.1 이상)를 설치한 뒤 서버에 로그인하고 원하는 책이나 팟캐스트 에피소드에서 다운로드 버튼을 탭하세요. 연결이 끊어지면 ABS+가 알아서 오프라인 모드로 전환하고, 다운로드한 오디오 파일을 하나의 연속된 타임라인으로 재생하며, 청취 진행 상황은 로컬 발신함에 쌓아 두었다가 서버와 다시 연결되면 동기화합니다.</p>
     <p class="tested">2026년 12월 3일에 ABS+ 1.3.0(<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> iOS Swift 소스 코드: <code>Abs.swift</code>, <code>DownloadRetry.swift</code>, <code>Progress.swift</code>, <code>Screens.swift</code> 및 <code>RETAINED_DOWNLOADS.md</code>), Apple의 실제 App Store Lookup API, 공식 Audiobookshelf TestFlight 참여 페이지를 기준으로 확인했습니다. 이번 점검에서는 실제 iPhone 기기가 아니라 공개된 소스 코드와 스토어 엔드포인트를 직접 검증했습니다.</p>
 
     <div class="stores">
-      <a class="store" href="https://apps.apple.com/app/id6818353284">
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-ko&amp;mt=8">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
         App Store에서 ABS+ 받기
       </a>
@@ -242,7 +242,7 @@
 
       <h2>단계별 안내: ABS+로 iPhone에 다운로드하고 오프라인으로 재생하기</h2>
       <ol>
-        <li><strong>ABS+를 설치하고 서버에 로그인합니다.</strong> App Store에서 <a href="https://apps.apple.com/app/id6818353284">ABS+ Audiobookshelf용 플레이어</a>를 설치하세요(2026년 10월 11일 출시, v1.3.0에는 네이티브 iPad 사이드바와 분할 레이아웃도 추가되었습니다). Audiobookshelf 서버 URL, 사용자 이름, 비밀번호를 입력하면 됩니다. ABS+는 사용자의 서버와만 통신하며 로그인 토큰은 iOS Keychain에 보관하고 비밀번호는 저장하지 않습니다.</li>
+        <li><strong>ABS+를 설치하고 서버에 로그인합니다.</strong> App Store에서 <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-ko&amp;mt=8">ABS+ Audiobookshelf용 플레이어</a>를 설치하세요(2026년 10월 11일 출시, v1.3.0에는 네이티브 iPad 사이드바와 분할 레이아웃도 추가되었습니다). Audiobookshelf 서버 URL, 사용자 이름, 비밀번호를 입력하면 됩니다. ABS+는 사용자의 서버와만 통신하며 로그인 토큰은 iOS Keychain에 보관하고 비밀번호는 저장하지 않습니다.</li>
         <li><strong>오디오북 전체 또는 팟캐스트 에피소드 하나를 다운로드합니다.</strong> 원하는 책이나 팟캐스트 에피소드를 열고 ‘재생’ 옆의 다운로드 버튼을 탭하세요. ABS+는 서버의 <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> 엔드포인트에서 각 트랙을 받아오고, 다운로드 대기열을 영구 저장소에 기록해 앱을 다시 열어도 미완료 대기열을 이어가며, 여러 파일로 나뉜 책을 하나의 연속된 재생 타임라인으로 묶어 줍니다.</li>
         <li><strong>중단된 전송은 자동으로 이어받도록 둡니다.</strong> 다운로드 도중 Wi-Fi가 끊기면 ABS+는 이어받기 데이터를 <code>Application Support/resume</code>에 저장하고, 지연 시간을 늘려 가며 최대 다섯 번까지 자동으로 다시 시도합니다(필요하면 세션 토큰도 갱신합니다). 그래도 TLS 인증서 오류, HTTP 오류, 로그인 만료 등으로 전송이 실패하면 정확한 오류 사유를 보여 주며 일시중지하고, <strong>설정 &rarr; 다운로드</strong>의 해당 항목 옆에 <strong>다시 시도</strong> 버튼을 띄웁니다.</li>
         <li><strong>오프라인 상태에서도 별도 조작 없이 계속 듣습니다.</strong> 앱 안에서 비행기 모드 스위치를 따로 켤 필요가 없습니다. ABS+가 서버에 연결하려다 네트워크 오류를 만나면 자동으로 오프라인 모드로 전환합니다. 라이브러리 화면의 제목이 <strong>다운로드됨</strong>으로 바뀌고, 최근 재생과 즐겨찾기는 다운로드된 항목만 걸러 보여 주며, 팟캐스트 화면에서도 다운로드한 에피소드만 표시됩니다.</li>
@@ -274,7 +274,7 @@
     <section class="cta">
       <h2>Audiobookshelf 라이브러리를 어디로든 가져가세요</h2>
       <p>ABS+는 내 Audiobookshelf 서버를 위한 2.4 MB 네이티브 iPhone·iPad 앱으로, 무료 오프라인 다운로드와 자동 진행 상황 동기화를 지원하며 추적이 전혀 없습니다. 비행 일정이 있으신가요? <a href="/ko/tools/listening-time/">오디오북 배속·청취 시간 계산기</a>에서 책 한 권을 다 듣는 데 얼마나 걸리는지 미리 확인해 보세요.</p>
-      <a class="store" href="https://apps.apple.com/app/id6818353284">App Store에서 ABS+ 다운로드</a>
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-ko&amp;mt=8">App Store에서 ABS+ 다운로드</a>
     </section>
   </main>
 

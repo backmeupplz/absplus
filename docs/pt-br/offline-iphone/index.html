@@ -185,11 +185,11 @@
 
   <main class="guide">
     <h1>Ouça sua biblioteca do Audiobookshelf offline no iPhone</h1>
-    <p class="lead">Para ouvir o seu servidor Audiobookshelf offline no iPhone sem esperar por uma vaga no TestFlight nem pagar assinatura, instale o <a href="https://apps.apple.com/app/id6818353284">ABS+ pela App Store</a> (grátis, 2,4 MB, iOS 26.1 ou posterior), entre no seu servidor e toque em baixar em qualquer livro ou episódio de podcast. Quando a conexão cai, o ABS+ entra no modo offline sozinho, reproduz os arquivos de áudio baixados em uma linha do tempo contínua e guarda o progresso de audição em uma fila local de envio até o servidor voltar a responder.</p>
+    <p class="lead">Para ouvir o seu servidor Audiobookshelf offline no iPhone sem esperar por uma vaga no TestFlight nem pagar assinatura, instale o <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-pt-br&amp;mt=8">ABS+ pela App Store</a> (grátis, 2,4 MB, iOS 26.1 ou posterior), entre no seu servidor e toque em baixar em qualquer livro ou episódio de podcast. Quando a conexão cai, o ABS+ entra no modo offline sozinho, reproduz os arquivos de áudio baixados em uma linha do tempo contínua e guarda o progresso de audição em uma fila local de envio até o servidor voltar a responder.</p>
     <p class="tested">Verificado em 3 de dezembro de 2026 no código-fonte da versão 1.3.0 do ABS+ (<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> em Swift para iOS: <code>Abs.swift</code>, <code>DownloadRetry.swift</code>, <code>Progress.swift</code>, <code>Screens.swift</code> e <code>RETAINED_DOWNLOADS.md</code>), na App Store Lookup API da Apple em produção e na página oficial do Audiobookshelf no TestFlight. A checagem foi feita diretamente no código-fonte publicado e nos endpoints da loja, e não em um iPhone físico durante esta revisão.</p>
 
     <div class="stores">
-      <a class="store" href="https://apps.apple.com/app/id6818353284">
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-pt-br&amp;mt=8">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
         Baixar o ABS+ na App Store
       </a>
@@ -246,7 +246,7 @@
 
       <h2>Passo a passo: baixar e ouvir offline no iPhone com o ABS+</h2>
       <ol>
-        <li><strong>Instale o ABS+ e entre no seu servidor.</strong> Instale o <a href="https://apps.apple.com/app/id6818353284">ABS+ para Audiobookshelf</a> pela App Store (no ar desde 11 de outubro de 2026; a v1.3.0 também trouxe barra lateral e layout dividido nativos para iPad). Informe a URL do servidor Audiobookshelf, o nome de usuário e a senha. O ABS+ fala apenas com o seu servidor, guarda o token de login no Keychain do iOS e nunca salva a sua senha.</li>
+        <li><strong>Instale o ABS+ e entre no seu servidor.</strong> Instale o <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-pt-br&amp;mt=8">ABS+ para Audiobookshelf</a> pela App Store (no ar desde 11 de outubro de 2026; a v1.3.0 também trouxe barra lateral e layout dividido nativos para iPad). Informe a URL do servidor Audiobookshelf, o nome de usuário e a senha. O ABS+ fala apenas com o seu servidor, guarda o token de login no Keychain do iOS e nunca salva a sua senha.</li>
         <li><strong>Baixe um audiolivro inteiro ou um único episódio de podcast.</strong> Abra qualquer livro ou episódio e toque no botão de download ao lado de Ouvir. O ABS+ busca cada faixa no endpoint <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> do seu servidor, grava a fila de downloads em armazenamento persistente para que itens pendentes continuem depois de reabrir o app e junta livros de vários arquivos em uma única linha do tempo contínua.</li>
         <li><strong>Deixe downloads interrompidos retomarem sozinhos.</strong> Se o Wi-Fi cair no meio do download, o ABS+ salva os dados de retomada em <code>Application Support/resume</code> e tenta de novo automaticamente até cinco vezes com intervalos crescentes, renovando o token de sessão se for preciso. Se a transferência ainda falhar (por exemplo, por erro de certificado TLS, erro HTTP ou sessão expirada), o ABS+ pausa com o motivo exato do erro e coloca o botão <strong>Tentar novamente</strong> ao lado daquele título em <strong>Configurações &rarr; Downloads</strong>.</li>
         <li><strong>Continue ouvindo automaticamente quando ficar offline.</strong> Você não precisa ativar nenhuma chave de modo avião dentro do app. Sempre que o ABS+ encontra um erro de rede ao tentar falar com o seu servidor, ele entra no modo offline sozinho: a aba Biblioteca muda o título para <strong>Baixados</strong>, Ouvidos recentemente e Favoritos passam a filtrar só itens baixados, e as telas de podcast mostram apenas episódios baixados.</li>
@@ -278,7 +278,7 @@
     <section class="cta">
       <h2>Leve sua biblioteca do Audiobookshelf para qualquer lugar</h2>
       <p>O ABS+ é um app nativo de 2,4 MB para iPhone e iPad feito para o seu próprio servidor Audiobookshelf, com downloads offline gratuitos, sincronização automática de progresso e zero rastreamento. Planejando um voo? Veja quanto tempo o seu livro vai levar na nossa <a href="/pt-br/tools/listening-time/">calculadora de velocidade e tempo de audiolivro</a>.</p>
-      <a class="store" href="https://apps.apple.com/app/id6818353284">Baixar o ABS+ na App Store</a>
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-pt-br&amp;mt=8">Baixar o ABS+ na App Store</a>
     </section>
   </main>
 

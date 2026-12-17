@@ -181,11 +181,11 @@
 
   <main class="guide">
     <h1>在 iPhone 上离线收听你的 Audiobookshelf 媒体库</h1>
-    <p class="lead">想在 iPhone 上离线收听自己 Audiobookshelf 服务器里的内容，又不想苦等 TestFlight 名额或花钱订阅，直接从 <a href="https://apps.apple.com/app/id6818353284">App Store 安装 ABS+</a>（免费，2.4 MB，需 iOS 26.1 或更高版本），登录你的服务器，然后在任意图书或播客单集上点按下载即可。断网时，ABS+ 会自行切换到离线模式，将已下载的音频文件拼成一条连续时间轴播放，并把收听进度暂存到本地发件箱，等服务器恢复连接后再自动上传。</p>
+    <p class="lead">想在 iPhone 上离线收听自己 Audiobookshelf 服务器里的内容，又不想苦等 TestFlight 名额或花钱订阅，直接从 <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-zh-hans&amp;mt=8">App Store 安装 ABS+</a>（免费，2.4 MB，需 iOS 26.1 或更高版本），登录你的服务器，然后在任意图书或播客单集上点按下载即可。断网时，ABS+ 会自行切换到离线模式，将已下载的音频文件拼成一条连续时间轴播放，并把收听进度暂存到本地发件箱，等服务器恢复连接后再自动上传。</p>
     <p class="tested">已于 2026 年 12 月 3 日对照 ABS+ 1.3.0（<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> iOS Swift 源代码：<code>Abs.swift</code>、<code>DownloadRetry.swift</code>、<code>Progress.swift</code>、<code>Screens.swift</code> 与 <code>RETAINED_DOWNLOADS.md</code>）、Apple 实时 App Store Lookup API 以及官方 Audiobookshelf TestFlight 加入页面核实。本次核实基于实时源代码与商店接口，而非在实体 iPhone 上进行。</p>
 
     <div class="stores">
-      <a class="store" href="https://apps.apple.com/app/id6818353284">
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-zh-hans&amp;mt=8">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
         在 App Store 获取 ABS+
       </a>
@@ -242,7 +242,7 @@
 
       <h2>分步指南：用 ABS+ 在 iPhone 上下载并离线收听</h2>
       <ol>
-        <li><strong>安装 ABS+ 并登录你的服务器。</strong>前往 App Store 安装 <a href="https://apps.apple.com/app/id6818353284">ABS+ Audiobookshelf 播放器</a>（自 2026 年 10 月 11 日起上架；v1.3.0 还新增了原生 iPad 侧边栏与分屏布局）。输入你的 Audiobookshelf 服务器地址、用户名和密码。ABS+ 只与你的服务器通信，将登录令牌保存在 iOS Keychain 中，绝不保存你的密码。</li>
+        <li><strong>安装 ABS+ 并登录你的服务器。</strong>前往 App Store 安装 <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-zh-hans&amp;mt=8">ABS+ Audiobookshelf 播放器</a>（自 2026 年 10 月 11 日起上架；v1.3.0 还新增了原生 iPad 侧边栏与分屏布局）。输入你的 Audiobookshelf 服务器地址、用户名和密码。ABS+ 只与你的服务器通信，将登录令牌保存在 iOS Keychain 中，绝不保存你的密码。</li>
         <li><strong>下载整本有声书或单个播客单集。</strong>打开任意图书或播客单集，点按“播放”旁的下载按钮。ABS+ 会从服务器的 <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> 接口逐条拉取音轨，并将下载队列写入持久存储，确保未完成的队列在重启应用后继续执行，同时把拆分为多个文件的有声书合并成一条连续播放的时间轴。</li>
         <li><strong>让中断的传输自动续传。</strong>如果下载中途 Wi-Fi 断开，ABS+ 会将续传数据保存在 <code>Application Support/resume</code> 下，按递增间隔自动重试最多五次，并在需要时刷新会话令牌。如果传输依然失败（例如遇到 TLS 证书错误、HTTP 错误或登录过期），ABS+ 会暂停并显示具体错误原因，同时在<strong>设置 &rarr; 下载</strong>中该作品旁提供<strong>重试</strong>按钮。</li>
         <li><strong>断网时自动继续收听。</strong>你不需要在应用内手动拨动飞行模式开关。只要 ABS+ 在连接服务器时遇到网络错误，就会自动切入离线模式：媒体库界面的标题会变为<strong>已下载</strong>，最近播放与收藏列表只保留已下载内容，播客页面也只会列出已下载的单集。</li>
@@ -274,7 +274,7 @@
     <section class="cta">
       <h2>把你的 Audiobookshelf 媒体库随身带着走</h2>
       <p>ABS+ 是一款仅 2.4 MB 的原生 iPhone 和 iPad 应用，专为你自己的 Audiobookshelf 服务器打造，提供免费离线下载、自动进度同步和零追踪体验。准备坐飞机？不妨用我们的<a href="/zh-hans/tools/listening-time/">有声书倍速与听完时间计算器</a>算算这本书要听多久。</p>
-      <a class="store" href="https://apps.apple.com/app/id6818353284">在 App Store 下载 ABS+</a>
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-zh-hans&amp;mt=8">在 App Store 下载 ABS+</a>
     </section>
   </main>
 

@@ -185,11 +185,11 @@
 
   <main class="guide">
     <h1>Luister offline naar je Audiobookshelf-bibliotheek op iPhone</h1>
-    <p class="lead">Om op je iPhone offline naar je Audiobookshelf-server te luisteren zonder te wachten op een plek in TestFlight of te betalen voor een abonnement, installeer je <a href="https://apps.apple.com/app/id6818353284">ABS+ uit de App Store</a> (gratis, 2,4 MB, iOS 26.1 of nieuwer), log je in op je server en tik je op downloaden bij een boek of podcastaflevering. Valt je verbinding weg, dan schakelt ABS+ vanzelf over op de offline modus, speelt de app je gedownloade audiobestanden af op één doorlopende tijdlijn en zet hij je luistervoortgang klaar in een lokale uitgaande wachtrij tot je server weer bereikbaar is.</p>
+    <p class="lead">Om op je iPhone offline naar je Audiobookshelf-server te luisteren zonder te wachten op een plek in TestFlight of te betalen voor een abonnement, installeer je <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-nl&amp;mt=8">ABS+ uit de App Store</a> (gratis, 2,4 MB, iOS 26.1 of nieuwer), log je in op je server en tik je op downloaden bij een boek of podcastaflevering. Valt je verbinding weg, dan schakelt ABS+ vanzelf over op de offline modus, speelt de app je gedownloade audiobestanden af op één doorlopende tijdlijn en zet hij je luistervoortgang klaar in een lokale uitgaande wachtrij tot je server weer bereikbaar is.</p>
     <p class="tested">Gecontroleerd op 3 december 2026 aan de hand van ABS+ 1.3.0 (<a href="https://github.com/backmeupplz/absplus">backmeupplz/absplus</a> iOS Swift-broncode: <code>Abs.swift</code>, <code>DownloadRetry.swift</code>, <code>Progress.swift</code>, <code>Screens.swift</code> en <code>RETAINED_DOWNLOADS.md</code>), de live App Store Lookup API van Apple en de officiële TestFlight-aanmeldpagina van Audiobookshelf. Deze controle is uitgevoerd op de live broncode en de API-eindpunten van de App Store, niet op een fysieke iPhone.</p>
 
     <div class="stores">
-      <a class="store" href="https://apps.apple.com/app/id6818353284">
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-nl&amp;mt=8">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-.99 2.96 1.07.08 2.15-.52 2.81-1.33z"/></svg>
         Download ABS+ in de App Store
       </a>
@@ -246,7 +246,7 @@
 
       <h2>Stap voor stap: downloaden en offline luisteren op iPhone met ABS+</h2>
       <ol>
-        <li><strong>Installeer ABS+ en log in op je server.</strong> Installeer <a href="https://apps.apple.com/app/id6818353284">ABS+ voor Audiobookshelf</a> uit de App Store (live sinds 11 oktober 2026; v1.3.0 voegt ook een native iPad-zijbalk en gesplitste weergave toe). Vul je Audiobookshelf-server-URL, gebruikersnaam en wachtwoord in. ABS+ praat alleen met jouw server, bewaart je inlogtoken in de iOS Keychain en slaat je wachtwoord nooit op.</li>
+        <li><strong>Installeer ABS+ en log in op je server.</strong> Installeer <a href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-nl&amp;mt=8">ABS+ voor Audiobookshelf</a> uit de App Store (live sinds 11 oktober 2026; v1.3.0 voegt ook een native iPad-zijbalk en gesplitste weergave toe). Vul je Audiobookshelf-server-URL, gebruikersnaam en wachtwoord in. ABS+ praat alleen met jouw server, bewaart je inlogtoken in de iOS Keychain en slaat je wachtwoord nooit op.</li>
         <li><strong>Download een heel luisterboek of een enkele podcastaflevering.</strong> Open een boek of podcastaflevering en tik op de downloadknop naast Afspelen. ABS+ haalt elke track op via het eindpunt <code>/api/items/&lt;id&gt;/file/&lt;ino&gt;/download</code> van je server, legt de downloadwachtrij vast in permanente opslag zodat onafgemaakte wachtrijen na het opnieuw openen gewoon doorgaan, en voegt boeken met meerdere bestanden samen tot één doorlopende afspeeltijdlijn.</li>
         <li><strong>Laat onderbroken downloads vanzelf hervatten.</strong> Valt je wifi halverwege een download weg, dan bewaart ABS+ de hervatgegevens in <code>Application Support/resume</code> en probeert de app het automatisch tot vijf keer opnieuw met oplopende pauzes, waarbij zo nodig ook je sessietoken wordt vernieuwd. Mislukt een overdracht daarna nog steeds (bijvoorbeeld door een TLS-certificaatfout, een HTTP-fout of een verlopen login), dan pauzeert ABS+ met de exacte foutmelding en verschijnt er een knop <strong>Opnieuw</strong> naast die titel onder <strong>Instellingen &rarr; Downloads</strong>.</li>
         <li><strong>Luister vanzelf verder als je offline bent.</strong> Je hoeft in de app geen vliegtuigstand om te zetten. Zodra ABS+ bij het bereiken van je server tegen een netwerkfout aanloopt, schakelt de app automatisch over naar de offline modus: de titel van je Bibliotheek verandert in <strong>Gedownload</strong>, Recent afgespeeld en Favorieten filteren op gedownloade items en podcastschermen tonen alleen gedownloade afleveringen.</li>
@@ -278,7 +278,7 @@
     <section class="cta">
       <h2>Neem je Audiobookshelf-bibliotheek overal mee naartoe</h2>
       <p>ABS+ is een native iPhone- en iPad-app van 2,4 MB voor je eigen Audiobookshelf-server, met gratis offline downloads, automatische voortgangssynchronisatie en nul tracking. Vlucht op de planning? Kijk hoe lang je boek duurt met onze <a href="/nl/tools/listening-time/">rekentool voor snelheid en luistertijd van luisterboeken</a>.</p>
-      <a class="store" href="https://apps.apple.com/app/id6818353284">Download ABS+ in de App Store</a>
+      <a class="store" href="https://apps.apple.com/app/id6818353284?ct=offline-iphone-nl&amp;mt=8">Download ABS+ in de App Store</a>
     </section>
   </main>
 
