@@ -6,7 +6,7 @@
 # screenshots in <raw dir>/<device>/<app language>/<n>-<name>.png (n = 1 to 6, see TARGETS for the devices; the iPhone
 # ones come from ios/store-shots.sh). A device with no folder is skipped. Writes JPEGs to
 #   appstore/screenshots/<locale>/<n>.jpg                     iPhone 6.9" (1320x2868), uploaded by listings.py
-#   appstore/screenshots/<locale>/duo-outer|duo-inner/<n>.jpg  iPhone Duo (1398x2034 and 2853x2007), kept in the repo
+#   appstore/screenshots/<locale>/duo-outer|duo-inner/<n>.jpg  iPhone Duo (1398x2034 and 2853x2007), uploaded by listings.py as one set
 #   appstore/screenshots/<locale>/ipad-13/<n>.jpg              13" iPad (2064x2752), uploaded by listings.py
 #   fastlane/metadata/android/<Play code>/images/{phone,sevenInch,tenInch}Screenshots/<n>.jpg and featureGraphic.jpg
 # and prints a JSON report; exits 1 if any check fails. Shared with Quilcast's scripts/shots/compose.py: the checks and
