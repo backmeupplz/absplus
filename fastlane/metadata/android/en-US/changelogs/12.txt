@@ -1,0 +1,1 @@
+A Feedback button now sits next to Settings on every main screen and below the sign-in form, so telling us what's missing or broken takes one tap and a few words.

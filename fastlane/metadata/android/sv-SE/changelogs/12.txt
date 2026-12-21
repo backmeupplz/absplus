@@ -1,0 +1,1 @@
+En feedbackknapp finns nu bredvid Inställningar på varje huvudskärm och under inloggningen, så att berätta vad som saknas eller inte fungerar tar ett tryck och några ord.

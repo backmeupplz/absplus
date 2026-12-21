@@ -245,3 +245,33 @@ class Columns(c: Context, private val min: Int) : ViewGroup(c) {
         }
     }
 }
+
+/** *Send feedback*: the email, worded as on iOS. Only the app, the system, the device model and the language go in,
+ * never the server, the account or anything from a library. */
+class Feedback(val subject: String, val body: String, val url: String, val text: String)
+
+const val SUPPORT = "absplus@borodutch.com"
+
+fun feedback(platform: String, version: String, build: String, os: String, device: String, language: String): Feedback {
+    val subject = "ABS+ feedback ($platform $version)"
+    val details = "App: ABS+ $platform $version ($build)\nSystem: $os\nDevice: $device\nLanguage: $language\n"
+    val body = "\n\n--\n$details" // two empty lines to write in
+    val url = "mailto:$SUPPORT?subject=${android.net.Uri.encode(subject)}&body=${android.net.Uri.encode(body.replace("\n", "\r\n"))}"
+    return Feedback(subject, body, url, "To: $SUPPORT\nSubject: $subject\n\n$details")
+}
+
+/** Opens the mail app with the email written. With none, the address and details go on the clipboard and a toast says so. */
+fun Context.sendFeedback() {
+    val v = packageManager.getPackageInfo(packageName, 0)
+    val mail = feedback("Android", v.versionName ?: "", v.longVersionCode.toString(), "Android ${android.os.Build.VERSION.RELEASE}",
+        "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}", resources.configuration.locales[0].toLanguageTag())
+    try {
+        startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse(mail.url))
+            .putExtra(android.content.Intent.EXTRA_SUBJECT, mail.subject)
+            .putExtra(android.content.Intent.EXTRA_TEXT, mail.body))
+    } catch (_: android.content.ActivityNotFoundException) {
+        getSystemService(android.content.ClipboardManager::class.java)
+            .setPrimaryClip(android.content.ClipData.newPlainText(mail.subject, mail.text))
+        android.widget.Toast.makeText(this, R.string.feedback_copied, android.widget.Toast.LENGTH_LONG).show()
+    }
+}

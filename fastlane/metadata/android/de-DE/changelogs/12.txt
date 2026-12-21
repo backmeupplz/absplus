@@ -1,0 +1,1 @@
+Neben den Einstellungen gibt es jetzt auf jedem Hauptbildschirm und unter der Anmeldung einen Feedback-Knopf: Mit einem Tippen und ein paar Worten sagst du uns, was fehlt oder nicht funktioniert.

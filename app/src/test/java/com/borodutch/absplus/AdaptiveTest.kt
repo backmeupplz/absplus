@@ -44,12 +44,13 @@ class AdaptiveTest {
         (a.lifecycle as LifecycleRegistry).handleLifecycleEvent(Lifecycle.Event.ON_START)
         val rail = a.field<NavigationRailView>("rail")
         val bar = a.field<BottomNavigationView>("bar")
-        assertFalse("no tabs while signed out", rail.isVisible || bar.isVisible)
+        val railFoot = a.field<View>("railFoot") // Feedback at the rail's foot
+        assertFalse("no tabs while signed out", rail.isVisible || bar.isVisible || railFoot.isVisible)
 
         val cards = (0..99).map { Card("id$it", "Title $it", "Author") }
         a.call("push", { a.call("shelf", "Shelf", cards, 1f) })
         a.call("push", { a.call("shelf", "Details", cards.take(1), 1f) })
-        assertTrue(rail.isVisible); assertFalse(bar.isVisible)
+        assertTrue(rail.isVisible && railFoot.isVisible); assertFalse(bar.isVisible)
         val page = a.field<FrameLayout>("content").getChildAt(0)
         val grid = views(page).filterIsInstance<RecyclerView>().single()
         assertEquals(8, (grid.layoutManager as GridLayoutManager).spanCount)
@@ -59,7 +60,7 @@ class AdaptiveTest {
         RuntimeEnvironment.setQualifiers("w400dp-h800dp")
         controller.configurationChange(Configuration(a.resources.configuration))
         assertSame(a, controller.get())
-        assertFalse(rail.isVisible); assertTrue(bar.isVisible)
+        assertFalse(rail.isVisible || railFoot.isVisible); assertTrue(bar.isVisible)
         assertSame(page, a.field<FrameLayout>("content").getChildAt(0))
         assertEquals(4, (grid.layoutManager as GridLayoutManager).spanCount)
         assertEquals(depth, a.field<ArrayDeque<*>>("stack").size)

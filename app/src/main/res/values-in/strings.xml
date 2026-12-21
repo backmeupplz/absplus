@@ -77,7 +77,8 @@
     <string name="action_source_code">Kode sumber</string>
     <string name="action_privacy_policy">Kebijakan privasi</string>
     <string name="action_send_feedback">Kirim masukan</string>
-    <string name="no_email_app">Tidak ada aplikasi email: kirim ke absplus@borodutch.com</string>
+    <string name="action_feedback">Masukan</string>
+    <string name="feedback_copied">Tidak ada aplikasi email terbuka: alamat dan detail disalin.</string>
     <string name="no_app_opens">Tidak ada aplikasi yang dapat membuka %1$s</string>
     <string name="version">Versi %1$s (%2$d)</string>
     <string name="section_downloading">Sedang diunduh</string>

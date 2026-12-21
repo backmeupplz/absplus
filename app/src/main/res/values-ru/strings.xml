@@ -89,7 +89,8 @@
     <string name="action_source_code">Исходный код</string>
     <string name="action_privacy_policy">Политика конфиденциальности</string>
     <string name="action_send_feedback">Отправить отзыв</string>
-    <string name="no_email_app">Нет почтового приложения: напишите на absplus@borodutch.com</string>
+    <string name="action_feedback">Отзыв</string>
+    <string name="feedback_copied">Нет почтового приложения: адрес и подробности скопированы.</string>
     <string name="no_app_opens">Нет приложения, чтобы открыть %1$s</string>
     <string name="version">Версия %1$s (%2$d)</string>
     <string name="section_downloading">Скачивается</string>

@@ -99,7 +99,8 @@
     <string name="action_source_code">Source code</string>
     <string name="action_privacy_policy">Privacy policy</string>
     <string name="action_send_feedback">Send feedback</string>
-    <string name="no_email_app">No email app: write to absplus@borodutch.com</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="feedback_copied">No mail app opened, so the address and details are copied.</string>
     <!-- %1$s is a web address -->
     <string name="no_app_opens">No app opens %1$s</string>
     <!-- %1$s is the version name (1.2.2), %2$d the build number -->

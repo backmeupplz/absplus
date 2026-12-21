@@ -81,7 +81,8 @@
     <string name="action_source_code">Kaynak kodu</string>
     <string name="action_privacy_policy">Gizlilik politikası</string>
     <string name="action_send_feedback">Geri bildirim gönder</string>
-    <string name="no_email_app">E-posta uygulaması yok: absplus@borodutch.com adresine yazın</string>
+    <string name="action_feedback">Geri bildirim</string>
+    <string name="feedback_copied">E-posta uygulaması açılmadı: adres ve ayrıntılar kopyalandı.</string>
     <string name="no_app_opens">%1$s adresini açabilecek uygulama yok</string>
     <string name="version">Sürüm %1$s (%2$d)</string>
     <string name="section_downloading">İndiriliyor</string>

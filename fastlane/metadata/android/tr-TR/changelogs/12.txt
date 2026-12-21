@@ -1,0 +1,1 @@
+Artık her ana ekranda Ayarlar'ın yanında ve giriş formunun altında bir Geri bildirim düğmesi var; neyin eksik ya da bozuk olduğunu bize bir dokunuş ve birkaç kelimeyle söyleyebilirsiniz.

@@ -343,8 +343,12 @@ extension View {
         onGeometryChange(for: CGFloat.self) { $0.size.width - $0.safeAreaInsets.leading - $0.safeAreaInsets.trailing } action: { action($0) }
     }
 
+    /// Feedback and Settings, on every tab's main screen.
     func settingsButton() -> some View {
         toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { Feedback.send() } label: { Image(systemName: "bubble.left") }.accessibilityLabel("Feedback")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink(value: Route.settings) { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
             }
@@ -375,4 +379,43 @@ func plain(_ html: String) -> String {
           let a = try? NSAttributedString(data: data, options: [.documentType: NSAttributedString.DocumentType.html, .characterEncoding: String.Encoding.utf8.rawValue], documentAttributes: nil)
     else { return html }
     return a.string.trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+/// *Send feedback*: the mail app with the email written, worded as on Android. Only the app, the system, the device
+/// model and the language go in, never the server, the account or anything from a library. With no mail app (a
+/// simulator, Mail deleted), the address and details go on the clipboard and a toast says so.
+@MainActor enum Feedback {
+    static let address = "absplus@borodutch.com"
+
+    static func mail(platform: String, version: String, build: String, os: String, device: String, language: String) -> (url: URL, text: String) {
+        let subject = "ABS+ feedback (\(platform) \(version))"
+        let details = "App: ABS+ \(platform) \(version) (\(build))\nSystem: \(os)\nDevice: \(device)\nLanguage: \(language)\n"
+        let body = "\n\n--\n" + details // two empty lines to write in
+        // what Android's Uri.encode leaves as is, so both write the same link
+        let keep = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~!'()*")
+        func enc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: keep)! }
+        let url = URL(string: "mailto:\(address)?subject=\(enc(subject))&body=\(enc(body.replacingOccurrences(of: "\n", with: "\r\n")))")!
+        return (url, "To: \(address)\nSubject: \(subject)\n\n\(details)")
+    }
+
+    static func send() {
+        let info = Bundle.main.infoDictionary
+        let d = UIDevice.current
+        let m = mail(platform: d.userInterfaceIdiom == .pad ? "iPad" : "iPhone", version: info?["CFBundleShortVersionString"] as? String ?? "",
+                     build: info?["CFBundleVersion"] as? String ?? "", os: "\(d.systemName) \(d.systemVersion)", device: model,
+                     language: Locale.preferredLanguages.first ?? "")
+        UIApplication.shared.open(m.url) { ok in
+            guard !ok else { return }
+            UIPasteboard.general.string = m.text
+            app.toast = String(localized: "No mail app opened, so the address and details are copied.")
+        }
+    }
+
+    /// The hardware model (iPhone17,1), never the name the person gave the device.
+    private static var model: String {
+        if let sim = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return sim }
+        var u = utsname()
+        uname(&u)
+        return withUnsafeBytes(of: &u.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+    }
 }

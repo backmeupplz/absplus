@@ -1,0 +1,1 @@
+Un bouton Avis se trouve désormais à côté des Réglages sur chaque écran principal et sous le formulaire de connexion : un toucher et quelques mots suffisent pour nous dire ce qui manque ou ne marche pas.

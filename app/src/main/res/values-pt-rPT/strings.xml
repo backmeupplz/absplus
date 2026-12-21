@@ -85,7 +85,8 @@
     <string name="action_source_code">Código-fonte</string>
     <string name="action_privacy_policy">Política de privacidade</string>
     <string name="action_send_feedback">Enviar comentários</string>
-    <string name="no_email_app">Nenhuma app de email: escreva para absplus@borodutch.com</string>
+    <string name="action_feedback">Comentários</string>
+    <string name="feedback_copied">Nenhuma app de email abriu: endereço e detalhes copiados.</string>
     <string name="no_app_opens">Nenhuma app consegue abrir %1$s</string>
     <string name="version">Versão %1$s (%2$d)</string>
     <string name="section_downloading">A transferir</string>

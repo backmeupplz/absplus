@@ -81,7 +81,8 @@
     <string name="action_source_code">Källkod</string>
     <string name="action_privacy_policy">Integritetspolicy</string>
     <string name="action_send_feedback">Skicka feedback</string>
-    <string name="no_email_app">Ingen e-postapp: skriv till absplus@borodutch.com</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="feedback_copied">Ingen e-postapp öppnades: adress och uppgifter kopierade.</string>
     <string name="no_app_opens">Ingen app kan öppna %1$s</string>
     <string name="version">Version %1$s (%2$d)</string>
     <string name="section_downloading">Laddas ner</string>

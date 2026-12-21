@@ -69,6 +69,7 @@ class Main : AppCompatActivity() {
     private lateinit var root: LinearLayout
     private lateinit var bar: BottomNavigationView // phones
     private lateinit var rail: NavigationRailView // windows at least 600dp wide
+    private lateinit var railFoot: View // Feedback at the rail's foot
     private var signedIn = false // the tabs show (not on the sign-in page)
     private var tabId = 0
     private lateinit var banner: View
@@ -133,12 +134,16 @@ class Main : AppCompatActivity() {
         dlBar = downloadBar()
         bar = tabs(BottomNavigationView(this))
         rail = tabs(NavigationRailView(this)).apply { menuGravity = Gravity.CENTER }
+        railFoot = button(getString(R.string.action_feedback), R.drawable.i_feedback, androidx.appcompat.R.attr.borderlessButtonStyle) { sendFeedback() }
+            .apply { iconGravity = MaterialButton.ICON_GRAVITY_TOP; setTextAppearance(res(M.attr.textAppearanceLabelMedium)); setTextColor(color(M.attr.colorOnSurfaceVariant)); iconTint = textColors; maxLines = 2; setPaddingRelative(0, paddingTop, 0, paddingBottom) }
         banner = row(
             text(getString(R.string.banner_offline), M.attr.textAppearanceLabelLarge).apply { setTextColor(color(M.attr.colorOnErrorContainer)) }.lp(0, -2, 1f),
             button(getString(R.string.action_retry), style = androidx.appcompat.R.attr.borderlessButtonStyle) { retryConnection() }
                 .apply { setTextColor(color(M.attr.colorOnErrorContainer)) },
         ).pad(16, 0).apply { setBackgroundColor(color(M.attr.colorErrorContainer)); visibility = View.GONE }
-        root = col(row(rail.lp(-2, -1), col(content.lp(-1, 0, 1f), banner, dlBar, mini).lp(0, -1, 1f)).lp(-1, 0, 1f), bar)
+        // as wide as the rail, whatever the label
+        val railCol = col(rail.lp(-2, 0, 1f), railFoot.lp(-1, -2)).apply { setBackgroundColor(color(M.attr.colorSurface)) }
+        root = col(row(railCol.lp(-2, -1), col(content.lp(-1, 0, 1f), banner, dlBar, mini).lp(0, -1, 1f)).lp(-1, 0, 1f), bar)
         // The bar pads itself clear of the navigation bar; without it (rail, sign-in) the page does. Sides: landscape cutouts.
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, i ->
             val s = i.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
@@ -254,6 +259,7 @@ class Main : AppCompatActivity() {
     /** The rail on wide windows, the bar on narrow ones, neither while signed out. */
     private fun layoutNav() {
         rail.isVisible = signedIn && wide()
+        railFoot.isVisible = rail.isVisible
         bar.isVisible = signedIn && !wide()
         ViewCompat.requestApplyInsets(root)
     }
@@ -373,7 +379,9 @@ class Main : AppCompatActivity() {
     }
 
     private fun header(title: String) =
-        row(text(title, M.attr.textAppearanceHeadlineMedium).lp(0, -2, 1f), icon(R.drawable.i_settings, getString(R.string.action_settings)) { push(::settings) }).pad(16, 8)
+        row(text(title, M.attr.textAppearanceHeadlineMedium).lp(0, -2, 1f),
+            icon(R.drawable.i_feedback, getString(R.string.action_feedback)) { sendFeedback() },
+            icon(R.drawable.i_settings, getString(R.string.action_settings)) { push(::settings) }).pad(16, 8)
 
     private fun subHeader(title: String) =
         row(icon(R.drawable.i_arrow_back, getString(R.string.action_back)) { pop() }, text(title, M.attr.textAppearanceTitleLarge, 1).lp(0, -2, 1f)).pad(4, 4)
@@ -428,7 +436,9 @@ class Main : AppCompatActivity() {
         val c = col(
             logo, text("ABS+", M.attr.textAppearanceHeadlineMedium).apply { gravity = Gravity.CENTER },
             text(getString(R.string.tagline), muted = true).apply { gravity = Gravity.CENTER }.pad(0, 4).lp(m = 8),
-            url.lp(m = 4), user.lp(m = 4), pass.lp(m = 4), go.lp(m = 8), pad = 24,
+            url.lp(m = 4), user.lp(m = 4), pass.lp(m = 4), go.lp(m = 8),
+            // where people get stuck: one tap to ask
+            button(getString(R.string.action_send_feedback), style = androidx.appcompat.R.attr.borderlessButtonStyle) { sendFeedback() }.lp(-2, -2, m = 8), pad = 24,
         ).apply { gravity = Gravity.CENTER_HORIZONTAL }
         show(page(c, 480))
     }
@@ -756,15 +766,15 @@ class Main : AppCompatActivity() {
         })
         body.addView(section(getString(R.string.section_about)))
         val version = packageManager.getPackageInfo(packageName, 0)
+        body.addView(button(getString(R.string.action_send_feedback), style = androidx.appcompat.R.attr.borderlessButtonStyle) { sendFeedback() }.lp(-1, -2))
         listOf(
-            getString(R.string.action_send_feedback) to "mailto:absplus@borodutch.com?subject=" + android.net.Uri.encode("ABS+ ${version.versionName} (${version.longVersionCode}) feedback"),
             getString(R.string.action_website) to "https://absplus.app",
             getString(R.string.action_source_code) to "https://github.com/backmeupplz/absplus",
             getString(R.string.action_privacy_policy) to "https://absplus.app/privacy/",
         ).forEach { (label, url) ->
             body.addView(button(label, style = androidx.appcompat.R.attr.borderlessButtonStyle) {
                 runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
-                    .onFailure { toast(if (url.startsWith("mailto:")) getString(R.string.no_email_app) else getString(R.string.no_app_opens, url)) }
+                    .onFailure { toast(getString(R.string.no_app_opens, url)) }
             }.lp(-1, -2))
         }
         body.addView(text(getString(R.string.version, version.versionName, version.longVersionCode), muted = true).pad(16, 12))

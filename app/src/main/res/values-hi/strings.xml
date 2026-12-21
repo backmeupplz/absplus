@@ -81,7 +81,8 @@
     <string name="action_source_code">सोर्स कोड</string>
     <string name="action_privacy_policy">निजता नीति</string>
     <string name="action_send_feedback">फ़ीडबैक भेजें</string>
-    <string name="no_email_app">कोई ईमेल ऐप नहीं है: absplus@borodutch.com पर लिखें</string>
+    <string name="action_feedback">फ़ीडबैक</string>
+    <string name="feedback_copied">कोई मेल ऐप नहीं खुला, इसलिए पता और विवरण कॉपी किए गए।</string>
     <string name="no_app_opens">%1$s को खोलने के लिए कोई ऐप नहीं है</string>
     <string name="version">वर्शन %1$s (%2$d)</string>
     <string name="section_downloading">डाउनलोड जारी हैं</string>

@@ -60,6 +60,10 @@ struct RootView: View {
                     Tab("Favorites", systemImage: "heart", value: 3) { Stack { FavoritesView() } }
                 }
                 .tabViewStyle(.sidebarAdaptable) // iPad: a tab bar that opens into a sidebar; iPhone: the tab bar
+                .tabViewSidebarBottomBar { // iPad: Feedback at the sidebar's foot too
+                    Button { Feedback.send() } label: { Label("Send feedback", systemImage: "bubble.left").frame(maxWidth: .infinity, alignment: .leading) }
+                        .padding(.horizontal, 20).padding(.vertical, 12)
+                }
                 .id(app.mediaEpoch)
                 .tabViewBottomAccessory(isEnabled: player.now != nil) {
                     MiniPlayer().onTapGesture { full = true }
@@ -109,7 +113,7 @@ struct RootView: View {
         .animation(.default, value: app.toast)
         .task(id: app.toast) {
             guard app.toast != nil else { return }
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(for: .seconds(5)) // time to read a sentence
             guard !Task.isCancelled else { return }
             app.toast = nil
         }
@@ -164,6 +168,7 @@ struct LoginView: View {
                 if let error { Text(error).foregroundStyle(.red).accessibilityIdentifier("login.error") }
                 Text("You need an Audiobookshelf server to sign in to.")
                     .font(.footnote).foregroundStyle(.secondary).padding(.top, 8)
+                Button("Send feedback") { Feedback.send() }.font(.footnote) // where people get stuck: one tap to ask
             }
             .padding(24)
             .frame(maxWidth: 480)

@@ -1,0 +1,1 @@
+Agora há um botão de feedback ao lado de Configurações em cada tela principal e abaixo do login, então contar o que falta ou não funciona leva um toque e poucas palavras.

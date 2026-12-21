@@ -1,0 +1,1 @@
+Obok Ustawień na każdym głównym ekranie i pod formularzem logowania jest teraz przycisk Opinia, więc jedno dotknięcie i kilka słów wystarczą, by powiedzieć nam, czego brakuje lub co nie działa.

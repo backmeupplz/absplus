@@ -77,7 +77,8 @@
     <string name="action_source_code">ソースコード</string>
     <string name="action_privacy_policy">プライバシーポリシー</string>
     <string name="action_send_feedback">フィードバックを送信</string>
-    <string name="no_email_app">メールアプリがありません。absplus@borodutch.com 宛てにご連絡ください</string>
+    <string name="action_feedback">フィードバック</string>
+    <string name="feedback_copied">メールアプリが開かなかったため、宛先と詳細をコピーしました。</string>
     <string name="no_app_opens">%1$sを開けるアプリがありません</string>
     <string name="version">バージョン %1$s（%2$d）</string>
     <string name="section_downloading">ダウンロード中</string>
