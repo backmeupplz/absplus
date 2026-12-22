@@ -28,20 +28,20 @@ class DlTest {
     }
 
     @Test fun continuesAPartialFileWithARange() {
-        val part = File.createTempFile("absdl", ".part").apply { writeBytes(body.copyOf(123_456)) }
+        val part = File.createTempFile("absdl", ".part").apply { deleteOnExit(); writeBytes(body.copyOf(123_456)) }
         fetch(part)
         assertEquals("bytes=123456-", ranges.single())
         assertArrayEquals(body, part.readBytes())
     }
 
     @Test fun startsOverWhenTheServerIgnoresTheRange() {
-        val part = File.createTempFile("absdl", ".part").apply { writeBytes(ByteArray(5_000) { 7 }) }
+        val part = File.createTempFile("absdl", ".part").apply { deleteOnExit(); writeBytes(ByteArray(5_000) { 7 }) }
         fetch(part, ranged = false)
         assertArrayEquals(body, part.readBytes())
     }
 
     @Test fun freshFileAsksForEverything() {
-        val part = File.createTempFile("absdl", ".part").apply { delete() }
+        val part = File.createTempFile("absdl", ".part").apply { deleteOnExit(); delete() }
         fetch(part)
         assertEquals(null, ranges.single())
         assertArrayEquals(body, part.readBytes())

@@ -13,8 +13,13 @@ const dir = dirname(fileURLToPath(import.meta.url))
 const out = join(dir, 'out')
 const FPS = +(process.env.FPS || 60)
 const JOBS = +(process.env.JOBS || Math.min(8, Math.max(1, availableParallelism() >> 1)))
-const procs = []
-process.on('exit', () => procs.forEach(p => p.kill())) // don't leave browsers behind if anything throws
+const procs = [], profiles = []
+process.on('exit', () => { // don't leave browsers or their profiles behind if anything throws
+  procs.forEach(p => p.kill('SIGKILL'))
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300) // a killed browser's helpers write for a moment longer
+  profiles.forEach(p => rmSync(p, { recursive: true, force: true, maxRetries: 5 }))
+})
+const signals = f => ['SIGINT', 'SIGTERM', 'SIGHUP'].forEach(f)
 
 async function open() {
   const profile = mkdtempSync(join(tmpdir(), 'absplus-promo-'))
@@ -24,6 +29,8 @@ async function open() {
     '--run-all-compositor-stages-before-draw', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, XDG_CONFIG_HOME: profile } }) // skip ~/.config/chromium-flags.conf
   procs.push(proc)
+  if (!profiles.length) signals(s => process.on(s, () => process.exit(1))) // no 'exit' event otherwise
+  profiles.push(profile)
   const exited = new Promise(r => proc.once('exit', r))
   const ws = new WebSocket(await new Promise((res, rej) => {
     let log = ''
@@ -97,6 +104,7 @@ if (stills.length) {
     }
   }))
   await Promise.all(browsers.map(b => b.close()))
+  signals(s => process.removeAllListeners(s)) // nothing left to clean up, and they'd wait for ffmpeg
   console.log()
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-stats', '-framerate', String(FPS), '-i', join(frames, '%05d.png'), '-i', join(out, 'music.wav'),
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
